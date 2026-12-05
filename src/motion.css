@@ -19,9 +19,16 @@ html.motion .reveal-stagger > * {
 
 html.motion nav#mainNav,
 html.motion .hero .hero-sub,
-html.motion .hero .hero-cta,
-html.motion .hero .phone-stage { opacity: 0; }
+html.motion .hero .hero-cta > *,
+html.motion .hero .phone-stage,
+html.motion .hero .float-badge { opacity: 0; }
 html.motion .hero h1 { visibility: hidden; }
+
+/* GSAP moves the store buttons (magnetic hover); a CSS transition on
+   transform would make them lag behind the cursor. */
+html.motion .store-btn {
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
 
 /* Section offscreen-skipping on phones confuses scroll-trigger positions. */
 @media (max-width: 768px) {
@@ -29,7 +36,16 @@ html.motion .hero h1 { visibility: hidden; }
   html.motion footer { content-visibility: visible; }
 }
 
-/* ===== HERO: Aurora background ===== */
+/* Reading progress under the nav */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 101;
+  height: 3px;
+  background: linear-gradient(90deg, var(--purple-500), var(--green-light));
+  transform: scaleX(0); transform-origin: left center;
+  pointer-events: none;
+}
+
+/* ===== HERO: Aurora background + rotating word ===== */
 .hero-aurora {
   position: absolute; inset: 0; z-index: 1;
   pointer-events: none;
@@ -39,6 +55,9 @@ html.motion .hero h1 { visibility: hidden; }
 @media (max-width: 768px) {
   .hero-aurora { display: none; }
 }
+
+h1 .hero-rotate { display: inline-flex; }
+h1 .hero-rotate .text-rotate-element { padding-right: 0.02em; }
 
 /* ===== TRY IT: split calculator (src/islands/SplitCalc.jsx) ===== */
 .try-it {
