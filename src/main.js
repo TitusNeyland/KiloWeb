@@ -1,4 +1,6 @@
 import "./style.css";
+import "./motion.css";
+import { initMotion, scrollToTop, lenis } from "./motion.js";
 import { hydrateServiceIcons } from "./serviceIcons.js";
 
 hydrateServiceIcons();
@@ -62,12 +64,13 @@ if (qr) {
 // Nav color detection
 const nav = document.getElementById("mainNav");
 if (nav) {
-  const darkSelectors = [".hero", ".trust-section", ".final-cta", ".legal-hero", ".help-hero", ".help-contact"];
-  const lightSelectors = [".social-proof", ".problem", ".how", ".feature-deep", ".pricing", ".creators", ".faq", ".legal-shell", ".help-shell"];
+  const darkSelectors = [".hero", ".try-it", ".trust-section", ".final-cta", ".legal-hero", ".help-hero", ".help-contact"];
+  const lightSelectors = [".problem", ".feature-deep", ".pricing", ".faq", ".legal-shell", ".help-shell"];
   const darkEls = darkSelectors.map((s) => document.querySelector(s)).filter(Boolean);
   const lightEls = lightSelectors.map((s) => document.querySelector(s)).filter(Boolean);
 
   function updateNavColor() {
+    nav.classList.toggle("scrolled", window.scrollY > 8);
     const checkY = 60;
     let currentMode = "on-dark";
 
@@ -107,87 +110,15 @@ if (nav) {
   updateNavColor();
 }
 
-// Scroll reveal animations (Apple-style)
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isTouchDevice = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 const isSmallScreen = window.matchMedia("(max-width: 768px)").matches;
 
-if (!prefersReducedMotion && !isSmallScreen && "IntersectionObserver" in window) {
-  const revealTargets = document.querySelectorAll(".reveal, .reveal-stagger");
+// GSAP + Lenis: hero intro, scroll reveals, smooth scrolling (see motion.js).
+initMotion();
 
-  // Release GPU layers (`will-change`) after the animation settles.
-  // This keeps mobile scrolling smooth: scroll perf is about how many
-  // composited layers the browser has to rasterize per frame.
-  const clearWillChange = (el) => {
-    const onEnd = (e) => {
-      if (e.target !== el) return;
-      el.classList.add("reveal-done");
-      el.removeEventListener("transitionend", onEnd);
-    };
-    el.addEventListener("transitionend", onEnd);
-    // Safety: force cleanup after a generous timeout in case transitionend
-    // never fires (e.g. element was display:none'd before finishing).
-    setTimeout(() => el.classList.add("reveal-done"), 2000);
-  };
-
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const el = entry.target;
-        // rAF ensures the class is applied on the next paint frame — avoids
-        // layout thrash when many elements enter the viewport at once (common
-        // on phones because the viewport is short and hero+problem reveal
-        // nearly simultaneously on first load).
-        requestAnimationFrame(() => {
-          // Promote to GPU layer only at the moment of animation,
-          // not upfront for every element (saves mobile VRAM).
-          if (!isSmallScreen) el.style.willChange = "opacity, transform";
-          el.classList.add("in-view");
-          clearWillChange(el);
-        });
-        io.unobserve(el);
-      }
-    },
-    {
-      // Slightly earlier trigger on mobile so reveals happen in-flow rather
-      // than feeling "late" on short viewports.
-      threshold: isSmallScreen ? 0.05 : 0.12,
-      rootMargin: isSmallScreen ? "0px 0px -4% 0px" : "0px 0px -8% 0px",
-    }
-  );
-
-  revealTargets.forEach((el) => io.observe(el));
-
-  // Parallax on the floating phone — desktop only. Scroll-tied transforms
-  // are a known jank source on iOS Safari (momentum scroll) and on
-  // low-end Android devices, so we skip it for touch + narrow screens.
-  const phoneStage = document.querySelector(".phone-stage");
-  const hero = document.querySelector(".hero");
-  if (phoneStage && hero && !isTouchDevice && !isSmallScreen) {
-    let ticking = false;
-    const updatePhoneParallax = () => {
-      const rect = hero.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > window.innerHeight) {
-        ticking = false;
-        return;
-      }
-      const scrolled = Math.max(0, -rect.top);
-      const offset = scrolled * 0.12;
-      phoneStage.style.transform = `translate3d(0, ${offset}px, 0)`;
-      ticking = false;
-    };
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!ticking) {
-          window.requestAnimationFrame(updatePhoneParallax);
-          ticking = true;
-        }
-      },
-      { passive: true }
-    );
-  }
+// React Bits islands load only on pages that have them.
+if (document.querySelector("[data-island]")) {
+  import("./islands/index.jsx").then(({ mountIslands }) => mountIslands());
 }
 
 // Legal / privacy page: active-section highlighting in the sticky TOC,
@@ -348,7 +279,8 @@ if (helpSearch) {
     const target = document.querySelector(window.location.hash);
     if (target) {
       requestAnimationFrame(() => {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (lenis) lenis.scrollTo(target);
+        else target.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     }
   }
@@ -358,6 +290,8 @@ if (helpSearch) {
 // one viewport height; smooth-scrolls to the top on click (or
 // jumps instantly for users who prefer reduced motion).
 (() => {
+  // The homepage is short enough without it; legal and help pages are long.
+  if (document.querySelector(".hero")) return;
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "back-to-top";
@@ -390,12 +324,10 @@ if (helpSearch) {
   update();
 
   btn.addEventListener("click", () => {
-    window.scrollTo({
-      top: 0,
-      // Instant on phones: iOS smooth-scroll to top often fails to paint the
-      // hero and flashes the page background for a frame.
-      behavior: prefersReducedMotion || isSmallScreen || isTouchDevice ? "auto" : "smooth",
-    });
+    // Instant on phones without Lenis: iOS smooth-scroll to top often fails to
+    // paint the hero and flashes the page background for a frame.
+    if (!lenis && (isSmallScreen || isTouchDevice)) window.scrollTo({ top: 0, behavior: "auto" });
+    else scrollToTop();
   });
 })();
 

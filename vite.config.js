@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 
 /**
@@ -18,6 +19,7 @@ const base =
 
 export default defineConfig({
   base,
+  plugins: [react()],
   root: ".",
   publicDir: "public",
   build: {

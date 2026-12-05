@@ -18,6 +18,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script>
+      // Hide what GSAP animates in (see src/motion.css), unless the visitor
+      // prefers reduced motion. If the motion script never runs, undo it.
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("motion");
+        setTimeout(function () {
+          if (!window.__siteMotion) document.documentElement.classList.remove("motion");
+        }, 4000);
+      }
+    </script>
   </head>
   <body class="legal-page">
     <a class="skip-link" href="#main">Skip to main content</a>
