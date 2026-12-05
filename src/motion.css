@@ -8,172 +8,18 @@
 html.lenis,
 html.lenis body { scroll-behavior: auto; }
 
-/* GSAP owns these now: start hidden, and drop the old CSS transitions. */
-html.motion .reveal,
-html.motion .reveal-stagger > * {
-  opacity: 0;
-  transform: none;
-  transition: none;
-  will-change: auto;
-}
+/* Homepage hero and scroll reveals: hidden until GSAP brings them in. */
+html.motion .lead h1 { visibility: hidden; }
+html.motion .intro p,
+html.motion .intro .pill,
+html.motion .lead figcaption,
+html.motion .reveal { opacity: 0; }
 
-html.motion nav#mainNav,
-html.motion .hero .hero-sub,
-html.motion .hero .hero-cta > *,
-html.motion .hero .phone-stage,
-html.motion .hero .float-badge { opacity: 0; }
-html.motion .hero h1 { visibility: hidden; }
-
-/* GSAP moves the store buttons (magnetic hover); a CSS transition on
-   transform would make them lag behind the cursor. */
-html.motion .store-btn {
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
-}
-
-/* Section offscreen-skipping on phones confuses scroll-trigger positions. */
-@media (max-width: 768px) {
-  html.motion section,
-  html.motion footer { content-visibility: visible; }
-}
-
-/* Reading progress under the nav */
+/* Reading progress on the long legal and help pages */
 .scroll-progress {
   position: fixed; top: 0; left: 0; right: 0; z-index: 101;
   height: 3px;
-  background: linear-gradient(90deg, var(--purple-500), var(--green-light));
+  background: linear-gradient(90deg, var(--violet-bright), var(--violet));
   transform: scaleX(0); transform-origin: left center;
   pointer-events: none;
-}
-
-/* ===== HERO: Aurora background + rotating word ===== */
-.hero-aurora {
-  position: absolute; inset: 0; z-index: 1;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
-          mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
-}
-@media (max-width: 768px) {
-  .hero-aurora { display: none; }
-}
-
-h1 .hero-rotate { display: inline-flex; }
-h1 .hero-rotate .text-rotate-element { padding-right: 0.02em; }
-
-/* ===== TRY IT: split calculator (src/islands/SplitCalc.jsx) ===== */
-.try-it {
-  position: relative; overflow: hidden;
-  max-width: none; margin: 0;
-  background: var(--purple-900);
-  color: var(--white);
-  padding: 120px max(40px, calc((100% - 1200px) / 2));
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 80px; align-items: center;
-}
-.try-it::before {
-  content: ""; position: absolute;
-  width: 640px; height: 640px; right: -120px; top: 50%;
-  transform: translateY(-50%);
-  background: radial-gradient(circle, rgba(124, 92, 232, 0.35) 0%, transparent 65%);
-  filter: blur(40px); pointer-events: none;
-}
-.try-copy, .try-ui-mount { position: relative; z-index: 1; }
-.try-it h2 { color: var(--white); }
-.try-copy > p {
-  font-size: 18px; line-height: 1.6;
-  color: var(--purple-200);
-  max-width: 460px;
-}
-
-.split-ui {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 28px;
-  padding: 32px;
-  display: grid; gap: 28px;
-  max-width: 480px; margin-left: auto;
-}
-.split-step-label {
-  font-family: "Geist Mono", monospace;
-  font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
-  color: var(--purple-300);
-  margin-bottom: 12px;
-}
-.split-services { display: grid; gap: 8px; }
-.split-service {
-  display: flex; align-items: center; gap: 12px;
-  width: 100%; padding: 12px 14px;
-  border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--white); text-align: left;
-  font-family: inherit; font-size: 15px; font-weight: 500;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, transform 0.2s;
-}
-.split-service:hover { background: rgba(255, 255, 255, 0.07); }
-.split-service.active { background: rgba(124, 92, 232, 0.28); border-color: var(--purple-400); }
-.split-service:focus-visible, .split-stepper:focus-visible { outline: 2px solid var(--green-light); outline-offset: 2px; }
-.split-service-icon {
-  width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 700; font-size: 14px;
-}
-.split-service-name { flex: 1; }
-.split-service-price { font-size: 13px; color: var(--purple-300); font-variant-numeric: tabular-nums; }
-
-.split-people { display: flex; align-items: center; gap: 14px; }
-.split-stepper {
-  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: transparent; color: var(--white);
-  font-family: inherit; font-size: 20px; line-height: 1;
-  cursor: pointer;
-  transition: background 0.2s, opacity 0.2s;
-}
-.split-stepper:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
-.split-stepper:disabled { opacity: 0.3; cursor: default; }
-.split-avatars { flex: 1; display: flex; justify-content: center; }
-.split-avatar {
-  width: 40px; height: 40px; border-radius: 50%;
-  border: 3px solid var(--purple-900);
-  margin-left: -10px;
-  display: flex; align-items: center; justify-content: center;
-  color: var(--white); font-weight: 700; font-size: 15px;
-  animation: splitAvatarIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.split-avatar:first-child { margin-left: 0; }
-@keyframes splitAvatarIn {
-  from { opacity: 0; transform: scale(0.3) translateY(10px); }
-  to { opacity: 1; transform: none; }
-}
-
-.split-result {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-.split-result-label {
-  font-size: 12px; color: var(--purple-300);
-  text-transform: uppercase; letter-spacing: 0.1em;
-  margin-bottom: 6px;
-}
-.split-result-big {
-  font-size: 48px; font-weight: 700; letter-spacing: -0.03em; line-height: 1;
-  color: var(--green-light);
-}
-.split-result-big > span:last-child { font-size: 16px; font-weight: 500; color: var(--purple-300); margin-left: 4px; letter-spacing: 0; }
-.split-result-save { font-size: 13px; line-height: 1.5; color: var(--purple-200); text-align: right; }
-.split-result-save strong { color: var(--white); }
-.split-note { font-size: 12px; color: var(--purple-400); margin-top: -12px; }
-
-@media (max-width: 960px) {
-  .try-it { grid-template-columns: 1fr; gap: 48px; text-align: center; }
-  .try-copy > p { margin-inline: auto; }
-  .split-ui { margin-inline: auto; text-align: left; }
-}
-@media (max-width: 768px) {
-  .try-it { padding: 72px 20px; }
-  .try-copy > p { font-size: 16px; }
-  .split-ui { padding: 22px; }
-  .split-result { flex-direction: column; align-items: flex-start; }
-  .split-result-save { text-align: left; }
 }

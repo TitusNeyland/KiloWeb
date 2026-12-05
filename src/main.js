@@ -1,125 +1,14 @@
+// Entry for the legal and help pages. The homepage uses home.js.
 import "./style.css";
+import "./site.css";
 import "./motion.css";
 import { initMotion, scrollToTop, lenis } from "./motion.js";
-import { hydrateServiceIcons } from "./serviceIcons.js";
-
-hydrateServiceIcons();
-
-// FAQ accordion
-document.querySelectorAll(".faq-item").forEach((item) => {
-  const btn = item.querySelector(".faq-q");
-  if (!btn) return;
-  item.addEventListener("click", () => {
-    const isOpen = item.classList.toggle("open");
-    btn.setAttribute("aria-expanded", String(isOpen));
-  });
-});
-
-// Billing toggle for Kilo Plus — hidden until Plus launches
-// const toggleOptions = document.querySelectorAll(".bt-option");
-// const priceAmount = document.querySelector(".price-card.featured .price-amount");
-// const pricePeriod = document.querySelector(".price-card.featured .price-period");
-// toggleOptions.forEach((opt) => {
-//   opt.addEventListener("click", () => {
-//     toggleOptions.forEach((o) => o.classList.remove("active"));
-//     opt.classList.add("active");
-//     const period = opt.dataset.period;
-//     if (!priceAmount || !pricePeriod) return;
-//     if (period === "annual") {
-//       priceAmount.textContent = priceAmount.dataset.annual;
-//       pricePeriod.textContent = pricePeriod.dataset.annualLabel;
-//     } else {
-//       priceAmount.textContent = priceAmount.dataset.monthly;
-//       pricePeriod.textContent = pricePeriod.dataset.monthlyLabel;
-//     }
-//   });
-// });
-
-// Simple QR code pattern (decorative — real QR generated server-side for production)
-const qr = document.getElementById("qr");
-if (qr) {
-  const pattern = [
-    1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1,
-    1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1,
-    1, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1,
-    1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1,
-    1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1,
-    1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0,
-    1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1,
-    1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0,
-    0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1,
-    1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0,
-    0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1,
-    1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 1,
-    0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0,
-  ];
-  pattern.forEach((px) => {
-    const d = document.createElement("div");
-    d.className = "qr-pixel" + (px ? "" : " empty");
-    qr.appendChild(d);
-  });
-}
-
-// Nav color detection
-const nav = document.getElementById("mainNav");
-if (nav) {
-  const darkSelectors = [".hero", ".try-it", ".trust-section", ".final-cta", ".legal-hero", ".help-hero", ".help-contact"];
-  const lightSelectors = [".problem", ".feature-deep", ".pricing", ".faq", ".legal-shell", ".help-shell"];
-  const darkEls = darkSelectors.map((s) => document.querySelector(s)).filter(Boolean);
-  const lightEls = lightSelectors.map((s) => document.querySelector(s)).filter(Boolean);
-
-  function updateNavColor() {
-    nav.classList.toggle("scrolled", window.scrollY > 8);
-    const checkY = 60;
-    let currentMode = "on-dark";
-
-    for (const el of darkEls) {
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= checkY && rect.bottom > checkY) {
-        currentMode = "on-dark";
-        nav.classList.remove("on-dark", "on-light");
-        nav.classList.add(currentMode);
-        return;
-      }
-    }
-    for (const el of lightEls) {
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= checkY && rect.bottom > checkY) {
-        currentMode = "on-light";
-        break;
-      }
-    }
-
-    nav.classList.remove("on-dark", "on-light");
-    nav.classList.add(currentMode);
-  }
-
-  let navTicking = false;
-  const onNavScroll = () => {
-    if (navTicking) return;
-    navTicking = true;
-    requestAnimationFrame(() => {
-      navTicking = false;
-      updateNavColor();
-    });
-  };
-
-  window.addEventListener("scroll", onNavScroll, { passive: true });
-  window.addEventListener("resize", onNavScroll, { passive: true });
-  updateNavColor();
-}
 
 const isTouchDevice = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 const isSmallScreen = window.matchMedia("(max-width: 768px)").matches;
 
-// GSAP + Lenis: hero intro, scroll reveals, smooth scrolling (see motion.js).
+// Lenis smooth scrolling and the reading-progress bar (see motion.js).
 initMotion();
-
-// React Bits islands load only on pages that have them.
-if (document.querySelector("[data-island]")) {
-  import("./islands/index.jsx").then(({ mountIslands }) => mountIslands());
-}
 
 // Legal / privacy page: active-section highlighting in the sticky TOC,
 // plus a mobile toggle to collapse the contents list.
@@ -290,8 +179,6 @@ if (helpSearch) {
 // one viewport height; smooth-scrolls to the top on click (or
 // jumps instantly for users who prefer reduced motion).
 (() => {
-  // The homepage is short enough without it; legal and help pages are long.
-  if (document.querySelector(".hero")) return;
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "back-to-top";
@@ -330,20 +217,3 @@ if (helpSearch) {
     else scrollToTop();
   });
 })();
-
-// SMS form handler
-const smsForm = document.getElementById("sms-form");
-if (smsForm) {
-  smsForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const input = document.getElementById("phone-input");
-    const phone = input.value.trim();
-    if (!phone) {
-      alert("Please enter a phone number.");
-      return;
-    }
-    // Simulate sending SMS
-    alert(`Download link sent to ${phone}! Check your messages.`);
-    input.value = "";
-  });
-}

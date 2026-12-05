@@ -4,10 +4,7 @@
 import { createRoot } from "react-dom/client";
 
 const loaders = {
-  aurora: () => import("./HeroAurora.jsx"),
-  rotate: () => import("./HeroRotate.jsx"),
   countup: () => import("./StatCount.jsx"),
-  split: () => import("./SplitCalc.jsx"),
 };
 
 export function mountIslands(root = document) {

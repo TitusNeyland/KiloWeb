@@ -1,6 +1,7 @@
-// Motion layer: Lenis smooth scrolling driven by GSAP's ticker, plus the GSAP
-// hero intro, scroll reveals and small interactions. Everything is skipped for
-// people who ask their system for reduced motion.
+// Motion layer: Lenis smooth scrolling driven by GSAP's ticker, plus the
+// homepage entrance and scroll reveals. Every animation ends on the page's
+// resting layout, and all of it is skipped for people who ask their system
+// for reduced motion.
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
@@ -25,23 +26,16 @@ export function initMotion() {
   }
 
   initLenis();
-  initScrollProgress();
-  gsap.fromTo("nav#mainNav", { yPercent: -100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1, ease: EASE, clearProps: "transform" });
 
-  // One-time entrances. They are sized for the screen the page opened on and
-  // are not tied to media queries, so resizing the window never replays them.
-  const desktop = window.matchMedia("(min-width: 769px)").matches;
-  heroIntro(desktop);
-  headlineReveals();
-  blockReveals(desktop);
-  staggerReveals();
-  chatThread();
-  chartsAndCalendars();
-
-  // Ongoing effects switch on and off with the screen size and pointer type.
-  const mm = gsap.matchMedia();
-  mm.add("(min-width: 769px)", () => parallax());
-  mm.add("(hover: hover) and (pointer: fine)", () => magneticButtons());
+  if (document.querySelector(".lead")) {
+    heroIntro();
+    headlineReveals();
+    blockReveals();
+    phoneRing();
+  } else {
+    // Long legal and help pages get a reading-progress bar.
+    initScrollProgress();
+  }
 
   // Late layout changes (fonts, React islands, FAQ answers opening) move
   // things down the page, so trigger positions are re-measured.
@@ -55,7 +49,7 @@ export function initMotion() {
 
 function initLenis() {
   lenis = new Lenis({
-    anchors: true,
+    anchors: true, // the 24px gap above the target comes from scroll-padding-top in site.css
     lerp: 0.1,
     wheelMultiplier: 1,
   });
@@ -69,7 +63,7 @@ export function scrollToTop() {
   else window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
 }
 
-// Thin bar under the nav that fills as you read down the page.
+// Thin bar at the top of the window that fills as you read down the page.
 function initScrollProgress() {
   const bar = document.createElement("div");
   bar.className = "scroll-progress";
@@ -82,215 +76,89 @@ function initScrollProgress() {
   });
 }
 
-function heroIntro(desktop) {
-  const hero = document.querySelector(".hero");
-  if (!hero) return;
-
-  const h1 = hero.querySelector("h1");
-  const rotate = h1.querySelector("[data-island='rotate']");
-  const split = SplitText.create(h1, { type: "words", ignore: rotate ? "[data-island='rotate']" : undefined });
-  const words = rotate ? [...split.words, rotate] : split.words;
+// "Sharing is better." rises in word by word, the photo settles into its
+// crop, then the copy, button and caption follow.
+function heroIntro() {
+  const lead = document.querySelector(".lead");
+  const h1 = lead.querySelector("h1");
+  const split = SplitText.create(h1, { type: "words" });
+  gsap.set(h1, { visibility: "visible" });
 
   const tl = gsap.timeline({ defaults: { ease: EASE, duration: 1.2 } });
-  gsap.set(h1, { visibility: "visible" });
   tl.fromTo(
-      words,
-      { yPercent: 60, opacity: 0, rotateX: -50, transformPerspective: 700, filter: "blur(10px)" },
-      { yPercent: 0, opacity: 1, rotateX: 0, filter: "blur(0px)", stagger: 0.07, duration: 1.3, clearProps: "filter" },
-      0.2
+    split.words,
+    { yPercent: 55, opacity: 0 },
+    { yPercent: 0, opacity: 1, stagger: 0.08, duration: 1.3 },
+    0.1
+  )
+    .fromTo(
+      lead.querySelector("img"),
+      { scale: 1.12 },
+      { scale: 1, duration: 2, ease: "power3.out", clearProps: "transform" },
+      0
     )
     .fromTo(
-      hero.querySelectorAll(".hero-sub, .hero-cta > *"),
+      lead.querySelectorAll(".intro p, .intro .pill"),
+      { y: 20, opacity: 0 },
+      { y: 0, opacity: 1, stagger: 0.08, clearProps: "transform" },
+      0.45
+    )
+    .fromTo(
+      lead.querySelector("figcaption"),
       { y: 24, opacity: 0 },
-      { y: 0, opacity: 1, stagger: 0.08 },
-      0.55
-    )
-    .fromTo(
-      hero.querySelector(".phone-stage"),
-      { y: desktop ? 140 : 60, rotation: desktop ? 6 : 0, opacity: 0 },
-      { y: 0, rotation: 0, opacity: 1, duration: 1.6 },
-      0.3
-    )
-    .fromTo(
-      hero.querySelectorAll(".float-badge"),
-      { opacity: 0, filter: "blur(12px)" },
-      { opacity: 1, filter: "blur(0px)", stagger: 0.15, duration: 1, clearProps: "filter" },
-      1.1
+      { y: 0, opacity: 1, clearProps: "transform" },
+      0.8
     );
-
-  // The savings ring on the phone's Home screen draws itself in, one
-  // colored segment after another.
-  const segs = hero.querySelectorAll(".app-ring-seg");
-  if (segs.length) {
-    tl.from(segs, { attr: { "stroke-dasharray": "0 100" }, duration: 1.2, stagger: 0.3, ease: "power2.out" }, 0.9);
-  }
 }
 
-// Section headlines rise in word by word.
+// Section headlines rise in word by word as they scroll into view.
 function headlineReveals() {
-  document.querySelectorAll("section:not(.hero) h2").forEach((h2) => {
-    if (h2.closest(".legal-shell, .help-shell")) return;
+  document.querySelectorAll("main section:not(.lead) h2").forEach((h2) => {
     const split = SplitText.create(h2, { type: "words" });
     gsap.fromTo(
       split.words,
-      { yPercent: 70, opacity: 0, rotateX: -45, transformPerspective: 700 },
+      { yPercent: 60, opacity: 0 },
       {
         yPercent: 0,
         opacity: 1,
-        rotateX: 0,
         duration: 1.1,
         ease: EASE,
         stagger: 0.06,
-        scrollTrigger: { trigger: h2, start: "top 85%", once: true },
+        scrollTrigger: { trigger: h2, start: "top 88%", once: true },
       }
     );
   });
 }
 
-const VARIANTS = {
-  "reveal-left": { x: -80 },
-  "reveal-right": { x: 80 },
-  "reveal-zoom": { scale: 0.9 },
-  "reveal-rotate": { y: 60, rotation: -5 },
-  "reveal-tilt": { y: 60, rotation: 4 },
-};
-
-function blockReveals(desktop) {
+function blockReveals() {
   document.querySelectorAll(".reveal").forEach((el) => {
-    if (el.matches("h2")) {
-      gsap.set(el, { opacity: 1 });
-      return;
-    }
-    let from = { y: 48 };
-    for (const [cls, vars] of Object.entries(VARIANTS)) if (el.classList.contains(cls)) from = { ...vars };
-    if (!desktop) from = { y: 28 }; // no sideways slides on phones: they can clip the edges
     gsap.fromTo(
       el,
-      { opacity: 0, ...from },
-      {
-        opacity: 1,
-        x: 0,
-        y: 0,
-        scale: 1,
-        rotation: 0,
-        duration: 1.2,
-        ease: EASE,
-        clearProps: "transform",
-        scrollTrigger: { trigger: el, start: "top 88%", once: true },
-      }
-    );
-  });
-}
-
-function staggerReveals() {
-  document.querySelectorAll(".reveal-stagger").forEach((group) => {
-    gsap.fromTo(
-      group.children,
-      { opacity: 0, y: 40 },
+      { opacity: 0, y: 36 },
       {
         opacity: 1,
         y: 0,
-        duration: 1,
+        duration: 1.1,
         ease: EASE,
-        stagger: 0.1,
         clearProps: "transform",
-        scrollTrigger: { trigger: group, start: "top 85%", once: true },
+        scrollTrigger: { trigger: el, start: "top 90%", once: true },
       }
     );
   });
 }
 
-// The group chat plays out message by message, like it is arriving live.
-function chatThread() {
-  const viz = document.querySelector(".problem-viz");
-  if (!viz) return;
-  const msgs = viz.querySelectorAll(".chat-msg, .chat-indicator");
-  gsap.fromTo(
-    msgs,
-    { opacity: 0, y: 24, scale: 0.92 },
-    {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      duration: 0.7,
-      ease: "back.out(1.8)",
-      stagger: 0.28,
-      scrollTrigger: { trigger: viz, start: "top 70%", once: true },
-    }
-  );
-}
-
-// Bar charts grow up from zero, and billing-day calendars pop in day by day.
-function chartsAndCalendars() {
-  document.querySelectorAll(".fd-bar").forEach((bar, i) => {
-    gsap.from(bar, {
-      scaleY: 0,
-      transformOrigin: "50% 100%",
-      duration: 1.1,
-      delay: (i % 7) * 0.08,
-      ease: "power3.out",
-      scrollTrigger: { trigger: bar.closest(".fd-visual") || bar, start: "top 75%", once: true },
-    });
+// The savings ring on the phone's Home screen draws itself in, one colored
+// segment after another, when the app preview comes into view.
+function phoneRing() {
+  const screen = document.querySelector(".screen");
+  const segs = screen?.querySelectorAll(".app-ring-seg");
+  if (!segs?.length) return;
+  gsap.from(segs, {
+    attr: { "stroke-dasharray": "0 100" },
+    duration: 1.2,
+    stagger: 0.3,
+    ease: "power2.out",
+    delay: 0.3,
+    scrollTrigger: { trigger: screen, start: "top 75%", once: true },
   });
-  const days = document.querySelectorAll(".fd-cal-day");
-  if (days.length) {
-    gsap.from(days, {
-      opacity: 0,
-      scale: 0.5,
-      duration: 0.5,
-      ease: "back.out(2)",
-      stagger: { each: 0.03, grid: "auto", from: "start" },
-      scrollTrigger: { trigger: days[0].closest(".fd-visual") || days[0], start: "top 75%", once: true },
-    });
-  }
-}
-
-function parallax() {
-  const hero = document.querySelector(".hero");
-  const stage = hero?.querySelector(".phone-stage");
-  if (stage) {
-    gsap.to(stage, {
-      yPercent: 14,
-      ease: "none",
-      scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
-    });
-  }
-
-  // The white card inside each feature visual drifts against the scroll.
-  document.querySelectorAll(".fd-visual > *").forEach((card) => {
-    gsap.fromTo(
-      card,
-      { yPercent: 10 },
-      {
-        yPercent: -10,
-        ease: "none",
-        scrollTrigger: { trigger: card.parentElement, start: "top bottom", end: "bottom top", scrub: true },
-      }
-    );
-  });
-}
-
-// Store buttons lean toward the cursor and spring back when it leaves.
-// Returns a cleanup so gsap.matchMedia can remove the listeners.
-function magneticButtons() {
-  const cleanups = [];
-  document.querySelectorAll(".store-btn").forEach((btn) => {
-    const xTo = gsap.quickTo(btn, "x", { duration: 0.5, ease: "power3.out" });
-    const yTo = gsap.quickTo(btn, "y", { duration: 0.5, ease: "power3.out" });
-    const move = (e) => {
-      const r = btn.getBoundingClientRect();
-      xTo((e.clientX - (r.left + r.width / 2)) * 0.25);
-      yTo((e.clientY - (r.top + r.height / 2)) * 0.35);
-    };
-    const leave = () => {
-      gsap.to(btn, { x: 0, y: 0, duration: 0.9, ease: "elastic.out(1, 0.4)" });
-    };
-    btn.addEventListener("pointermove", move);
-    btn.addEventListener("pointerleave", leave);
-    cleanups.push(() => {
-      btn.removeEventListener("pointermove", move);
-      btn.removeEventListener("pointerleave", leave);
-    });
-  });
-  return () => cleanups.forEach((fn) => fn());
 }

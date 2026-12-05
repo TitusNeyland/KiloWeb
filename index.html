@@ -7,7 +7,7 @@
       name="description"
       content="Split recurring subscriptions with friends. Pay in the app or turn on autopay."
     />
-    <meta name="theme-color" content="#1a0b2e" />
+    <meta name="theme-color" content="#ffffff" />
 
     <!-- Open Graph -->
     <meta property="og:title" content="Kilo | Split subscriptions with your friends" />
@@ -19,9 +19,7 @@
 
     <title>Kilo. Split subscriptions with your friends</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="/src/assets/friends.jpg" fetchpriority="high" />
     <script>
       // Hide what GSAP animates in (see src/motion.css), unless the visitor
       // prefers reduced motion. If the motion script never runs, undo it.
@@ -33,639 +31,246 @@
       }
     </script>
   </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to main content</a>
+  <body id="top" class="home">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <nav id="mainNav" class="on-dark" aria-label="Primary">
-      <a class="logo" href="#top">Kilo</a>
-      <div class="nav-links">
-        <a href="#try">Try it</a>
-        <a href="#features">Features</a>
-        <!-- <a href="#pricing">Pricing</a> -->
-        <a href="#faq">FAQ</a>
-        <a href="#download" class="nav-cta">Get the App</a>
-      </div>
-    </nav>
-
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="hero-aurora" data-island="aurora" aria-hidden="true"></div>
-      <div class="hero-content" id="main">
-        <h1>Stop chasing your friends for <span class="italic" data-island="rotate">Netflix</span> money.</h1>
-        <p class="hero-sub">
-          Split a subscription with friends and Kilo collects everyone's share each month. They pay in the app or turn on autopay. Free to start.
-        </p>
-        <div class="hero-cta">
-          <a href="https://apps.apple.com/us/app/kilo/id6761636718" class="store-btn" target="_blank" rel="noopener">
-            <svg width="20" height="24" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true"><path d="M16.5 12.5c0-2.7 2.2-4 2.3-4.1-1.3-1.8-3.2-2.1-3.9-2.1-1.7-.2-3.3.9-4.1.9-.9 0-2.2-.9-3.6-.9-1.8 0-3.5 1.1-4.5 2.7C.8 12.3 2.2 17.3 4 20.1c.9 1.3 2 2.9 3.4 2.8 1.4-.1 1.9-.9 3.5-.9 1.7 0 2.1.9 3.5.9 1.5 0 2.4-1.4 3.3-2.7 1-1.5 1.5-3 1.5-3.1-.1 0-2.8-1.1-2.8-4.2m-2.8-7.7c.8-.9 1.3-2.2 1.1-3.5C13.7.4 12.3 1 11.5 2c-.7.8-1.3 2.1-1.2 3.3 1.2.1 2.5-.6 3.3-1.5"/></svg>
-            Download on iPhone
-          </a>
-          <a href="#download" class="store-btn secondary">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.202 12l2.496-2.491zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z"/></svg>
-            Get on Android
-          </a>
-        </div>
-      </div>
-
-      <div class="phone-stage">
-        <div class="float-badge one">
-          <div class="float-icon" style="background: #10b981;">✓</div>
-          <div>
-            <div style="color: #6b7280; font-size: 10px; font-weight: 500;">PAID</div>
-            <div>+$6.74 from Titus</div>
-          </div>
-        </div>
-        <div class="float-badge two">
-          <div class="float-icon" style="background: #e50914;">N</div>
-          <div>
-            <div style="color: #6b7280; font-size: 10px; font-weight: 500;">NETFLIX · 4 WAY SPLIT</div>
-            <div>Saves you $20.22/mo</div>
-          </div>
-        </div>
-
-        <!-- The app's Home screen, rebuilt in HTML from a real screenshot (name and photo swapped). -->
-        <div class="phone" role="img" aria-label="The Kilo home screen: $141.85 saved by splitting, a YouTube TV payment due in 10 days with Pay now and autopay buttons, and upcoming splits.">
-          <div class="notch"></div>
-          <div class="phone-screen">
-            <div class="app" aria-hidden="true">
-              <div class="app-head">
-                <div class="app-status">
-                  <span class="app-time">7:20</span>
-                  <span class="app-status-icons">
-                    <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".35"/></svg>
-                    <svg viewBox="0 0 16 12"><path d="M8 11.5a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2zM3.6 6.9a6.3 6.3 0 0 1 8.8 0l-1.5 1.5a4.2 4.2 0 0 0-5.8 0zM.6 3.9a10.5 10.5 0 0 1 14.8 0l-1.5 1.5a8.4 8.4 0 0 0-11.8 0z"/></svg>
-                    <span class="app-battery"><span>36</span></span>
-                  </span>
-                </div>
-                <div class="app-hello-row">
-                  <svg class="app-avatar" viewBox="0 0 64 64">
-                    <circle cx="32" cy="32" r="32" fill="#c4b0f7"/>
-                    <path d="M9 66c2-13 11-19 23-19s21 6 23 19z" fill="#7c5ce8"/>
-                    <rect x="27.5" y="38" width="9" height="11" rx="4" fill="#b97a52"/>
-                    <ellipse cx="19.5" cy="31" rx="2.6" ry="3.4" fill="#c98a5e"/>
-                    <ellipse cx="44.5" cy="31" rx="2.6" ry="3.4" fill="#c98a5e"/>
-                    <ellipse cx="32" cy="30" rx="12.5" ry="13.5" fill="#d79a6b"/>
-                    <path d="M19 28c-1-9 5-16 13-16s14 6 13 15c-3-5-7-7-13-7-5 0-9 3-13 8z" fill="#2b1a12"/>
-                    <circle cx="21" cy="21" r="4" fill="#2b1a12"/><circle cx="27" cy="15.5" r="4.5" fill="#2b1a12"/><circle cx="34" cy="14" r="4.5" fill="#2b1a12"/><circle cx="41" cy="17.5" r="4.2" fill="#2b1a12"/><circle cx="44" cy="23" r="3.5" fill="#2b1a12"/>
-                    <circle cx="27" cy="31" r="1.7" fill="#1a0b2e"/><circle cx="37" cy="31" r="1.7" fill="#1a0b2e"/>
-                    <circle cx="24" cy="35.5" r="2.2" fill="#f0807a" opacity=".45"/><circle cx="40" cy="35.5" r="2.2" fill="#f0807a" opacity=".45"/>
-                    <path d="M27.8 36.6q4.2 3.8 8.4 0" fill="none" stroke="#1a0b2e" stroke-width="1.6" stroke-linecap="round"/>
-                  </svg>
-                  <div class="app-hello">Good evening, Taylor</div>
-                  <div class="app-bell"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg></div>
-                </div>
-              </div>
-
-              <div class="app-body">
-                <div class="app-stats">
-                  <div class="app-ring">
-                    <svg viewBox="0 0 100 100">
-                      <circle class="app-ring-seg" cx="50" cy="50" r="40" pathLength="100" stroke="#4a9b76" stroke-dasharray="65.5 100" stroke-dashoffset="0"/>
-                      <circle class="app-ring-seg" cx="50" cy="50" r="40" pathLength="100" stroke="#5046b4" stroke-dasharray="23 100" stroke-dashoffset="-65" stroke-linecap="round"/>
-                      <circle class="app-ring-seg" cx="50" cy="50" r="40" pathLength="100" stroke="#e3a33e" stroke-dasharray="8.5 100" stroke-dashoffset="-89" stroke-linecap="round"/>
-                      <circle class="app-ring-knob" cx="50" cy="10" r="4.6"/>
-                    </svg>
-                    <div class="app-ring-text">
-                      <span>saved all time</span>
-                      <b>+$<span data-island="countup" data-to="141.85" data-delay="1.4">141.85</span></b>
-                      <span>by splitting</span>
-                    </div>
-                  </div>
-                  <div class="app-figures">
-                    <div class="app-fig">
-                      <div class="app-tile green"><svg viewBox="0 0 24 24"><path d="M5 20V13M9.5 20V8M14 20v-9M18.5 20V5" stroke-width="3"/></svg></div>
-                      <div class="app-fig-text"><span>Monthly savings</span><b class="green">$125.36</b><span>by splitting</span></div>
-                    </div>
-                    <div class="app-fig">
-                      <div class="app-tile lav"><svg viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="12" rx="2.5"/><path d="M6 7l9-3 1.5 3M16 13h1.5"/></svg></div>
-                      <div class="app-fig-text"><span>You owe</span><b>$48.48</b><span>3 payments</span></div>
-                      <i class="app-chev"></i>
-                    </div>
-                    <div class="app-fig">
-                      <div class="app-tile peach"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M3.5 18.5a5.5 5.5 0 0 1 11 0zM14.5 14.2a4.6 4.6 0 0 1 6.5 4.3h-4"/></svg></div>
-                      <div class="app-fig-text"><span>Owed to you</span><b class="amber">$15.60</b><span>from 2 people</span></div>
-                      <i class="app-chev"></i>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="app-due">
-                  <div class="app-due-top">
-                    <div class="app-due-icon"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="11.5" rx="2"/><rect x="6.5" y="7.7" width="11" height="6" rx="0.9" fill="currentColor" fill-opacity="0.35" stroke="none"/><path d="M9 19.5h6"/></svg></div>
-                    <div>
-                      <div class="app-due-when">Due in 10 days</div>
-                      <div class="app-due-name">YouTube TV Base</div>
-                      <div class="app-due-meta">$41.49 · You owe</div>
-                    </div>
-                  </div>
-                  <div class="app-due-actions">
-                    <span class="app-pay">Pay now <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-                    <span class="app-autopay"><em>Recommended</em><svg viewBox="0 0 24 24"><path d="M4 9h14l-3-3M20 15H6l3 3"/></svg>Turn on autopay</span>
-                  </div>
-                </div>
-
-                <div class="app-upcoming-head"><b>Upcoming splits</b><span>See all</span></div>
-                <div class="app-list">
-                  <div class="app-row">
-                    <div class="app-row-icon" style="background: #1f4f97;"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.3" fill="currentColor"/><circle cx="17" cy="20" r="1.3" fill="currentColor"/><path d="M3 4h2.5l2.1 10.2a1.7 1.7 0 0 0 1.7 1.3h8a1.7 1.7 0 0 0 1.65-1.3L20.8 8.5H6.5"/></svg></div>
-                    <div class="app-row-main"><b>CVS ExtraCare Plus: Monthly</b><span class="app-paid">✓ Paid up</span></div>
-                    <div class="app-row-amt"><span>In 4 days</span><b>$8.00</b></div>
-                    <i class="app-chev"></i>
-                  </div>
-                  <div class="app-row">
-                    <div class="app-row-icon" style="background: #e8772e;"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="11.5" rx="2"/><rect x="6.5" y="7.7" width="11" height="6" rx="0.9" fill="currentColor" fill-opacity="0.35" stroke="none"/><path d="M9 19.5h6"/></svg></div>
-                    <div class="app-row-main"><b>Crunchyroll: Fan</b><span class="app-paid">✓ Paid up</span></div>
-                    <div class="app-row-amt"><span>In 8 days</span><b>$11.00</b></div>
-                    <i class="app-chev"></i>
-                  </div>
-                </div>
-              </div>
-
-              <div class="app-tabs">
-                <span class="on"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</span>
-                <span><svg viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg>Subs</span>
-                <span><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Activity</span>
-                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0z"/></svg>Profile</span>
-              </div>
-            </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- THE PROBLEM -->
-    <section class="problem" style="max-width: none;">
-      <h2 class="reveal">Someone's always paying for everyone.</h2>
-      <p class="problem-sub reveal">
-        Netflix, Spotify, the gym, ChatGPT. One person fronts the bill, then spends the month reminding everyone else to pay them back.
-      </p>
-
-      <div class="problem-viz reveal reveal-zoom">
-        <div class="chat-header">
-          <div class="chat-avatar-group">
-            <div class="a" style="background: #fb923c;">E</div>
-            <div class="a" style="background: #10b981;">T</div>
-            <div class="a" style="background: #7c5ce8;">Z</div>
-          </div>
-          <div>
-            <div class="chat-title">The Roommates 🏠</div>
-            <div class="chat-sub">3 members</div>
-          </div>
-        </div>
-
-        <div class="chat-msg you">
-          <div class="sender">You · 3 weeks ago</div>
-          Hey can yall Venmo me for Netflix 🙏
-        </div>
-        <div class="chat-msg them">
-          <div class="sender">Erik</div>
-          omg yes my bad, gotcha tonight
-        </div>
-        <div class="chat-msg you">
-          <div class="sender">You · 2 weeks ago</div>
-          Still waiting on Netflix $$ btw 😅
-        </div>
-        <div class="chat-msg them">
-          <div class="sender">Zeek</div>
-          how much was it again
-        </div>
-        <div class="chat-msg you">
-          <div class="sender">You · yesterday</div>
-          Yo Spotify also billed today, it's $4 each
-        </div>
-        <div class="chat-indicator">... and on, and on, and on.</div>
-      </div>
-    </section>
-
-    <!-- TRY IT: split calculator (React, mounted by src/islands/SplitCalc.jsx) -->
-    <section class="try-it" id="try">
-      <div class="try-copy">
-        <h2>Run the numbers.</h2>
-        <p class="reveal">
-          Pick a subscription and add your people. Kilo does this math for every plan you share, then collects each person's share for you.
-        </p>
-      </div>
-      <div class="try-ui-mount reveal reveal-zoom" data-island="split">
-        <div class="split-ui">
-          <div class="split-result">
-            <div>
-              <div class="split-result-label">Your share</div>
-              <div class="split-result-big">$6.74<span>/mo</span></div>
-            </div>
-            <div class="split-result-save">Netflix Premium, split 4 ways.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FEATURES (alternating rows) -->
-    <section class="feature-deep" id="features">
-      <div class="fd-row">
-        <div class="fd-text reveal reveal-left">
-          <h3>Every subscription in one place.</h3>
-          <p>
-            Pick from a catalog of 60+ services or add your own, choose the plan tier, and send your friends an invite link. Kilo shows who's in, what each person owes and when it bills.
-          </p>
-        </div>
-        <div class="fd-visual purple reveal reveal-right">
-          <div class="fd-card">
-            <div class="fd-card-title">Your subscriptions</div>
-            <div class="fd-card-sub-row">
-              <div class="fd-sub-icon" data-service="Netflix Premium" style="background: #e50914;">N</div>
-              <div style="flex: 1;">
-                <div class="fd-sub-name">Netflix Premium</div>
-                <div class="fd-sub-meta">4 members · bills May 1</div>
-              </div>
-              <div class="fd-sub-amount">$6.74</div>
-            </div>
-            <div class="fd-card-sub-row">
-              <div class="fd-sub-icon" data-service="Spotify Family" style="background: #1db954;">S</div>
-              <div style="flex: 1;">
-                <div class="fd-sub-name">Spotify Family</div>
-                <div class="fd-sub-meta">5 members · bills May 12</div>
-              </div>
-              <div class="fd-sub-amount">$3.40</div>
-            </div>
-            <div class="fd-card-sub-row">
-              <div class="fd-sub-icon" data-service="Xbox Game Pass" style="background: #107c10;">X</div>
-              <div style="flex: 1;">
-                <div class="fd-sub-name">Xbox Game Pass</div>
-                <div class="fd-sub-meta">2 members · bills May 14</div>
-              </div>
-              <div class="fd-sub-amount">$9.50</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="fd-row reverse">
-        <div class="fd-text reveal reveal-right">
-          <h3>Autopay, if you want it.</h3>
-          <p>
-            Members tap Pay whenever they like, or turn on autopay and their card is charged through Stripe on billing day. Failed charges are retried, and anything unpaid shows up as overdue.
-          </p>
-        </div>
-        <div class="fd-visual green reveal reveal-left">
-          <div class="fd-card">
-            <div class="fd-card-title">Billing day · Netflix Premium</div>
-            <div class="fd-big">
-              <div class="fd-big-num">+$<span data-island="countup" data-to="20.22">20.22</span></div>
-              <div class="fd-big-sub">2 on autopay · 1 paid manually</div>
-            </div>
-            <div class="fd-card-foot">
-              <div class="fd-avatars">
-                <span style="background: #7c5ce8;">P</span>
-                <span style="background: #10b981;">T</span>
-                <span style="background: #fb923c;">E</span>
-              </div>
-              <div>All 3 paid · nothing to chase</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="fd-row">
-        <div class="fd-text reveal reveal-left">
-          <h3>See what splitting saves you.</h3>
-          <p>
-            Kilo compares what you pay with what you'd pay alone, month by month and year over year, and you can share a snapshot when the number gets good.
-          </p>
-        </div>
-        <div class="fd-visual amber reveal reveal-zoom">
-          <div class="fd-card">
-            <div class="fd-card-title">Saved this year</div>
-            <div class="fd-big">
-              <div class="fd-big-num">+$<span data-island="countup" data-to="247">247</span></div>
-              <div class="fd-big-sub">vs. paying alone</div>
-            </div>
-            <div class="fd-chart-bars">
-              <div class="fd-bar" style="height: 30%;"></div>
-              <div class="fd-bar" style="height: 45%;"></div>
-              <div class="fd-bar" style="height: 55%;"></div>
-              <div class="fd-bar" style="height: 50%;"></div>
-              <div class="fd-bar" style="height: 70%;"></div>
-              <div class="fd-bar" style="height: 85%;"></div>
-              <div class="fd-bar" style="height: 100%;"></div>
-            </div>
-            <div class="fd-chart-labels">
-              <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="fd-row reverse">
-        <div class="fd-text reveal reveal-right">
-          <h3>Know what bills when.</h3>
-          <p>
-            Home shows what's coming up this week, the calendar shows the whole month, and push reminders go out before renewals and payments are due.
-          </p>
-        </div>
-        <div class="fd-visual pink reveal reveal-rotate">
-          <div class="fd-card">
-            <div class="fd-card-title">May 2026</div>
-            <div class="fd-cal-head">
-              <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
-            </div>
-            <div class="fd-calendar">
-              <div class="fd-cal-day blank"></div>
-              <div class="fd-cal-day blank"></div>
-              <div class="fd-cal-day blank"></div>
-              <div class="fd-cal-day blank"></div>
-              <div class="fd-cal-day blank"></div>
-              <div class="fd-cal-day bill">1</div>
-              <div class="fd-cal-day">2</div>
-              <div class="fd-cal-day">3</div>
-              <div class="fd-cal-day">4</div>
-              <div class="fd-cal-day">5</div>
-              <div class="fd-cal-day">6</div>
-              <div class="fd-cal-day">7</div>
-              <div class="fd-cal-day">8</div>
-              <div class="fd-cal-day">9</div>
-              <div class="fd-cal-day">10</div>
-              <div class="fd-cal-day today">11</div>
-              <div class="fd-cal-day bill">12</div>
-              <div class="fd-cal-day">13</div>
-              <div class="fd-cal-day bill">14</div>
-              <div class="fd-cal-day">15</div>
-              <div class="fd-cal-day">16</div>
-              <div class="fd-cal-day">17</div>
-              <div class="fd-cal-day">18</div>
-              <div class="fd-cal-day">19</div>
-              <div class="fd-cal-day">20</div>
-              <div class="fd-cal-day">21</div>
-              <div class="fd-cal-day">22</div>
-              <div class="fd-cal-day">23</div>
-            </div>
-            <div class="fd-cal-legend"><i></i><span>3 bills this month</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRICING - hidden until Kilo Plus launches -->
-    <section class="pricing" id="pricing" style="max-width: none;" hidden>
-      <div class="section-label reveal" style="justify-content: center;">Pricing</div>
-      <h2 class="reveal">Free to start.<br/>Free to <span class="italic">keep</span>.</h2>
-      <p class="pricing-sub reveal">
-        Free accounts include a limited number of active splits. Connect a card or bank through Stripe to pay shares or receive payouts as an owner.
-      </p>
-
-      <!-- Kilo Plus billing toggle - hidden until Plus launches
-      <div class="billing-toggle reveal">
-        <div class="bt-option active" data-period="monthly">Monthly</div>
-        <div class="bt-option" data-period="annual">Annual<span class="save">Save 33%</span></div>
-      </div>
-      -->
-
-      <div class="pricing-grid reveal-stagger">
-        <div class="price-card">
-          <div class="price-name">Free</div>
-          <div class="price-desc">Everything you need to get started.</div>
-          <div class="price-amount">$0</div>
-          <div class="price-period">forever free · Stripe for payments</div>
-          <a href="#download" class="price-cta primary">Get Kilo free</a>
-          <ul class="price-features">
-            <li>Active splits (free plan limit applies)</li>
-            <li>Manual pay or optional autopay</li>
-            <li>Billing calendar &amp; overdue tracking</li>
-            <li>Friend balances</li>
-            <li>Push notifications</li>
-          </ul>
-        </div>
-
-        <!-- Kilo Plus plan - hidden until Plus launches
-        <div class="price-card featured">
-          <div class="price-tag">Most popular</div>
-          <div class="price-name">Plus</div>
-          <div class="price-desc">Half the platform processing fee and share Plus with a friend.</div>
-          <div class="price-amount" data-monthly="$4.99" data-annual="$3.33">$4.99</div>
-          <div class="price-period" data-monthly-label="per month" data-annual-label="per month ($39.99/yr)">per month</div>
-          <a href="#download" class="price-cta primary">Get Kilo Plus</a>
-          <ul class="price-features">
-            <li>Everything in Free</li>
-            <li>Higher active split limit</li>
-            <li>50% off platform processing fees</li>
-            <li>Share Plus benefits with one friend</li>
-          </ul>
-        </div>
-        -->
-      </div>
-    </section>
-
-    <!-- SECURITY: the payment path, member → Stripe → owner -->
-    <section class="trust-section" style="max-width: none; margin: 0;">
-      <div class="trust-inner">
-        <div class="trust-head">
-          <h2 class="reveal">Where your money goes.</h2>
-          <p class="trust-sub reveal">
-            Every payment runs through Stripe, from your friends to whoever owns the split. Your card details stay with Stripe, not Kilo.
-          </p>
-        </div>
-
-        <div class="money-flow reveal-stagger">
-          <div class="flow-step">
-            <div class="flow-visual" aria-hidden="true">
-              <div class="flow-avatars">
-                <span style="background: #fb923c;">E</span>
-                <span style="background: #10b981;">Z</span>
-                <span style="background: #60a5fa;">T</span>
-              </div>
-              <div class="flow-chip">$6.74 each</div>
-            </div>
-            <h3>Your friends pay</h3>
-            <p>Cards and bank accounts go into Stripe's own forms and are stored by Stripe. Kilo never sees a full card number.</p>
-          </div>
-
-          <div class="flow-link" aria-hidden="true"><span></span></div>
-
-          <div class="flow-step flow-step--stripe">
-            <div class="flow-visual" aria-hidden="true">
-              <svg class="flow-lock" viewBox="0 0 24 24" width="26" height="26"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>
-              <div class="flow-brand">Stripe</div>
-            </div>
-            <h3>Stripe handles the charge</h3>
-            <p>Payments are processed by Stripe. Kilo isn't a bank, and failed autopay charges are retried before anything is marked overdue.</p>
-          </div>
-
-          <div class="flow-link flow-link--late" aria-hidden="true"><span></span></div>
-
-          <div class="flow-step">
-            <div class="flow-visual" aria-hidden="true">
-              <div class="flow-amount">+$20.22</div>
-              <div class="flow-dest">to Peyton's bank · May 1</div>
-            </div>
-            <h3>The owner gets paid</h3>
-            <p>Whoever owns the split connects a Stripe account, and each member's share is routed there.</p>
-          </div>
-        </div>
-
-        <p class="trust-foot reveal">
-          We don't sell your data, and deleting your account deletes it. Read the <a href="./privacy.html">privacy policy</a> and <a href="./security.html">security details</a>.
-        </p>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="faq" id="faq">
-      <h2 class="reveal">Questions</h2>
-
-      <div class="faq-list reveal-stagger">
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">
-            <span>Is Kilo free?</span>
-            <span class="plus">+</span>
-          </button>
-          <div class="faq-a">Yes. Free accounts have a split limit. Members pay a small processing fee at checkout. Kilo Plus cuts it in half.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">
-            <span>Is my money safe?</span>
-            <span class="plus">+</span>
-          </button>
-          <div class="faq-a">All payments go through Stripe. Kilo is not a bank. We never see or store your full card number.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">
-            <span>What if someone doesn't pay?</span>
-            <span class="plus">+</span>
-          </button>
-          <div class="faq-a">Late payers show as overdue in the split. Autopay retries failed charges, then pauses. Missed months carry forward with a $1 late fee per cycle. Owners can send reminders.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">
-            <span>Does Kilo actually pay the subscription for me?</span>
-            <span class="plus">+</span>
-          </button>
-          <div class="faq-a">No. You still pay Netflix (or whoever) on your own card. Kilo just collects everyone's share and sends it to the owner.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">
-            <span>Can I split things other than streaming services?</span>
-            <span class="plus">+</span>
-          </button>
-          <div class="faq-a">Any recurring bill: streaming, gym, software, and more. If it bills on a schedule, Kilo can split it.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">
-            <span>What's the difference between paying manually and autopay?</span>
-            <span class="plus">+</span>
-          </button>
-          <div class="faq-a">Tap Pay anytime, or turn on autopay to charge your card on billing day. Autopay is optional, not required.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">
-            <span>How do owners get paid?</span>
-            <span class="plus">+</span>
-          </button>
-          <div class="faq-a">Owners set up Stripe Connect in the app. Member payments route to your connected account.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">
-            <span>Does Kilo work on iPhone and Android?</span>
-            <span class="plus">+</span>
-          </button>
-          <div class="faq-a">Yes. Kilo is available on iOS 15+ and Android 10+. Download on either, and your splits sync automatically.</div>
-        </div>
-        <!-- Kilo Plus FAQ - hidden until Plus launches
-        <div class="faq-item">
-          <button class="faq-q" aria-expanded="false">
-            <span>How do I cancel Kilo Plus?</span>
-            <span class="plus">+</span>
-          </button>
-          <div class="faq-a">Cancel through the App Store or Google Play subscription settings (Kilo Plus is billed through your platform). You'll keep Plus benefits until the end of your billing cycle, then automatically drop to the free plan. Your existing splits stay intact.</div>
-        </div>
-        -->
-      </div>
-    </section>
-
-    <!-- FINAL CTA -->
-    <section class="final-cta" id="download" style="max-width: none; margin: 0;">
-      <div class="final-cta-inner">
-        <h2 class="reveal">Sharing is better.</h2>
-        <p class="reveal">Free to download. Add a subscription, send the invite link, and let Kilo collect the rest.</p>
-
-        <div class="hero-cta reveal" style="justify-content: center;">
-          <a href="https://apps.apple.com/us/app/kilo/id6761636718" class="store-btn" target="_blank" rel="noopener">
-            <svg width="20" height="24" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true"><path d="M16.5 12.5c0-2.7 2.2-4 2.3-4.1-1.3-1.8-3.2-2.1-3.9-2.1-1.7-.2-3.3.9-4.1.9-.9 0-2.2-.9-3.6-.9-1.8 0-3.5 1.1-4.5 2.7C.8 12.3 2.2 17.3 4 20.1c.9 1.3 2 2.9 3.4 2.8 1.4-.1 1.9-.9 3.5-.9 1.7 0 2.1.9 3.5.9 1.5 0 2.4-1.4 3.3-2.7 1-1.5 1.5-3 1.5-3.1-.1 0-2.8-1.1-2.8-4.2m-2.8-7.7c.8-.9 1.3-2.2 1.1-3.5C13.7.4 12.3 1 11.5 2c-.7.8-1.3 2.1-1.2 3.3 1.2.1 2.5-.6 3.3-1.5"/></svg>
-            Download on iPhone
-          </a>
-          <a href="#" class="store-btn secondary">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.202 12l2.496-2.491zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z"/></svg>
-            Get on Android
-          </a>
-        </div>
-
-        <!-- <div class="cta-grid reveal-stagger">
-          <div class="sms-box">
-            <h4>Text me the link</h4>
-            <form class="sms-form" id="sms-form">
-              <input type="tel" placeholder="(555) 123-4567" aria-label="Phone number" id="phone-input" />
-              <button type="submit">Send</button>
-            </form>
-          </div>
-
-          <div class="cta-divider">or</div>
-
-          <div class="qr-box">
-            <h4>Scan to download</h4>
-            <div class="qr-code" id="qr"></div>
-          </div>
-        </div> -->
-      </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-      <div class="footer-inner reveal-stagger">
-        <div class="footer-brand">
-          <a class="logo" href="#top" style="color: white;">Kilo</a>
-          <div class="footer-tagline">Subscriptions, split with friends.</div>
-          <div class="footer-socials">
-            <a href="#" aria-label="Instagram">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-            </a>
-            <a href="#" aria-label="TikTok">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005.8 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1.84-.1z"/></svg>
-            </a>
-            <a href="#" aria-label="X (Twitter)">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-          </div>
-        </div>
-        <div class="footer-col">
-          <h4>Product</h4>
-          <a href="#try">Try it</a>
-          <a href="#features">Features</a>
-          <!-- <a href="#pricing">Pricing</a> -->
-          <a href="#download">Download</a>
-        </div>
-        <div class="footer-col">
-          <h4>Company</h4>
-          <a href="#">About</a>
-          <a href="#">Contact</a>
-        </div>
-        <div class="footer-col">
-          <h4>Support</h4>
+    <header class="site-header">
+      <div class="bar">
+        <a class="word" href="#top" aria-label="Kilo home">Kilo<i></i></a>
+        <nav aria-label="Main navigation">
+          <a href="#features">How it works</a>
+          <a class="keep" href="#try">Split calculator</a>
           <a href="#faq">FAQ</a>
-          <a href="./help.html">Help center</a>
-          <a href="mailto:hello@kilo.app">hello@kilo.app</a>
+        </nav>
+        <a class="pill mini" href="https://apps.apple.com/us/app/kilo/id6761636718">Get Kilo</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- HERO -->
+      <section class="lead">
+        <div class="intro">
+          <h1>Sharing<br />is better<span>.</span></h1>
+          <p>Split recurring subscriptions with friends. Everyone sees what they owe and pays their share in Kilo.</p>
+          <a class="pill" href="https://apps.apple.com/us/app/kilo/id6761636718">
+            <svg width="20" height="24" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true"><path d="M16.5 12.5c0-2.7 2.2-4 2.3-4.1-1.3-1.8-3.2-2.1-3.9-2.1-1.7-.2-3.3.9-4.1.9-.9 0-2.2-.9-3.6-.9-1.8 0-3.5 1.1-4.5 2.7C.8 12.3 2.2 17.3 4 20.1c.9 1.3 2 2.9 3.4 2.8 1.4-.1 1.9-.9 3.5-.9 1.7 0 2.1.9 3.5.9 1.5 0 2.4-1.4 3.3-2.7 1-1.5 1.5-3 1.5-3.1-.1 0-2.8-1.1-2.8-4.2m-2.8-7.7c.8-.9 1.3-2.2 1.1-3.5C13.7.4 12.3 1 11.5 2c-.7.8-1.3 2.1-1.2 3.3 1.2.1 2.5-.6 3.3-1.5"/></svg>
+            Get Kilo for iPhone
+          </a>
         </div>
-        <div class="footer-col">
-          <h4>Legal</h4>
+        <figure>
+          <img src="/src/assets/friends.jpg" width="1448" height="1086" fetchpriority="high" alt="Two friends sharing earbuds on a train" />
+          <figcaption>
+            <span class="disc" aria-hidden="true">♫</span>
+            <span><small>Music duo</small><strong>$8 each <em>/ month</em></strong></span>
+            <span class="split-label">2-way split</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SPLIT CALCULATOR (src/splitCalc.js) -->
+      <section id="try" class="calc">
+        <div class="reveal">
+          <h2>What’s your share?</h2>
+          <p>Try a monthly bill and see how it splits.</p>
+        </div>
+        <form class="reveal" id="splitCalc" novalidate>
+          <label>Monthly bill ($)<input id="bill" name="bill" type="number" inputmode="decimal" value="24" step=".01" min=".01" max="999999" required /></label>
+          <label>People<select id="people" name="people"><option value="2">2 people</option><option value="3" selected>3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option><option value="11">11 people</option><option value="12">12 people</option><option value="13">13 people</option><option value="14">14 people</option><option value="15">15 people</option><option value="16">16 people</option><option value="17">17 people</option><option value="18">18 people</option><option value="19">19 people</option><option value="20">20 people</option></select></label>
+          <div class="total"><small id="resultLabel">Your monthly share</small><output id="result" for="bill people" aria-live="polite" aria-labelledby="resultLabel">$8.00</output></div>
+          <small class="fine">Equal split before payment fees. Shares may vary by a cent.</small>
+        </form>
+      </section>
+
+      <!-- HOW IT WORKS + APP PREVIEW -->
+      <section id="features" class="product">
+        <div class="screen reveal">
+          <div class="phone" role="img" aria-label="The Kilo home screen: $141.85 saved by splitting, a Streamly payment due in 10 days with Pay now and autopay buttons, and upcoming splits.">
+            <div class="notch"></div>
+            <div class="phone-screen">
+              <div class="app" aria-hidden="true">
+                <div class="app-head">
+                  <div class="app-status">
+                    <span class="app-time">7:20</span>
+                    <span class="app-status-icons">
+                      <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".35"/></svg>
+                      <svg viewBox="0 0 16 12"><path d="M8 11.5a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2zM3.6 6.9a6.3 6.3 0 0 1 8.8 0l-1.5 1.5a4.2 4.2 0 0 0-5.8 0zM.6 3.9a10.5 10.5 0 0 1 14.8 0l-1.5 1.5a8.4 8.4 0 0 0-11.8 0z"/></svg>
+                      <span class="app-battery"><span>100</span></span>
+                    </span>
+                  </div>
+                  <div class="app-hello-row">
+                    <svg class="app-avatar" viewBox="0 0 64 64">
+                      <circle cx="32" cy="32" r="32" fill="#c4b0f7"/>
+                      <path d="M9 66c2-13 11-19 23-19s21 6 23 19z" fill="#7c5ce8"/>
+                      <rect x="27.5" y="38" width="9" height="11" rx="4" fill="#b97a52"/>
+                      <ellipse cx="19.5" cy="31" rx="2.6" ry="3.4" fill="#c98a5e"/>
+                      <ellipse cx="44.5" cy="31" rx="2.6" ry="3.4" fill="#c98a5e"/>
+                      <ellipse cx="32" cy="30" rx="12.5" ry="13.5" fill="#d79a6b"/>
+                      <path d="M19 28c-1-9 5-16 13-16s14 6 13 15c-3-5-7-7-13-7-5 0-9 3-13 8z" fill="#2b1a12"/>
+                      <circle cx="21" cy="21" r="4" fill="#2b1a12"/><circle cx="27" cy="15.5" r="4.5" fill="#2b1a12"/><circle cx="34" cy="14" r="4.5" fill="#2b1a12"/><circle cx="41" cy="17.5" r="4.2" fill="#2b1a12"/><circle cx="44" cy="23" r="3.5" fill="#2b1a12"/>
+                      <circle cx="27" cy="31" r="1.7" fill="#1a0b2e"/><circle cx="37" cy="31" r="1.7" fill="#1a0b2e"/>
+                      <circle cx="24" cy="35.5" r="2.2" fill="#f0807a" opacity=".45"/><circle cx="40" cy="35.5" r="2.2" fill="#f0807a" opacity=".45"/>
+                      <path d="M27.8 36.6q4.2 3.8 8.4 0" fill="none" stroke="#1a0b2e" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                    <div class="app-hello">Good evening, Taylor</div>
+                    <div class="app-bell"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg></div>
+                  </div>
+                </div>
+
+                <div class="app-body">
+                  <div class="app-stats">
+                    <div class="app-ring">
+                      <svg viewBox="0 0 100 100">
+                        <circle class="app-ring-seg" cx="50" cy="50" r="40" pathLength="100" stroke="#4a9b76" stroke-dasharray="65.5 100" stroke-dashoffset="0"/>
+                        <circle class="app-ring-seg" cx="50" cy="50" r="40" pathLength="100" stroke="#5046b4" stroke-dasharray="23 100" stroke-dashoffset="-65" stroke-linecap="round"/>
+                        <circle class="app-ring-seg" cx="50" cy="50" r="40" pathLength="100" stroke="#e3a33e" stroke-dasharray="8.5 100" stroke-dashoffset="-89" stroke-linecap="round"/>
+                        <circle class="app-ring-knob" cx="50" cy="10" r="4.6"/>
+                      </svg>
+                      <div class="app-ring-text">
+                        <span>saved all time</span>
+                        <b>+$<span data-island="countup" data-to="141.85" data-delay="1.4">141.85</span></b>
+                        <span>by splitting</span>
+                      </div>
+                    </div>
+                    <div class="app-figures">
+                      <div class="app-fig">
+                        <div class="app-tile green"><svg viewBox="0 0 24 24"><path d="M5 20V13M9.5 20V8M14 20v-9M18.5 20V5" stroke-width="3"/></svg></div>
+                        <div class="app-fig-text"><span>Monthly savings</span><b class="green">$125.36</b><span>by splitting</span></div>
+                      </div>
+                      <div class="app-fig">
+                        <div class="app-tile lav"><svg viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="12" rx="2.5"/><path d="M6 7l9-3 1.5 3M16 13h1.5"/></svg></div>
+                        <div class="app-fig-text"><span>You owe</span><b>$48.48</b><span>3 payments</span></div>
+                        <i class="app-chev"></i>
+                      </div>
+                      <div class="app-fig">
+                        <div class="app-tile peach"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M3.5 18.5a5.5 5.5 0 0 1 11 0zM14.5 14.2a4.6 4.6 0 0 1 6.5 4.3h-4"/></svg></div>
+                        <div class="app-fig-text"><span>Owed to you</span><b class="amber">$15.60</b><span>from 2 people</span></div>
+                        <i class="app-chev"></i>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="app-due">
+                    <div class="app-due-top">
+                      <div class="app-due-icon"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="11.5" rx="2"/><rect x="6.5" y="7.7" width="11" height="6" rx="0.9" fill="currentColor" fill-opacity="0.35" stroke="none"/><path d="M9 19.5h6"/></svg></div>
+                      <div>
+                        <div class="app-due-when">Due in 10 days</div>
+                        <div class="app-due-name">Streamly Family</div>
+                        <div class="app-due-meta">$41.49 · You owe</div>
+                      </div>
+                    </div>
+                    <div class="app-due-actions">
+                      <span class="app-pay">Pay now <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                      <span class="app-autopay"><em>Recommended</em><svg viewBox="0 0 24 24"><path d="M4 9h14l-3-3M20 15H6l3 3"/></svg>Turn on autopay</span>
+                    </div>
+                  </div>
+
+                  <div class="app-upcoming-head"><b>Upcoming splits</b><span>See all</span></div>
+                  <div class="app-list">
+                    <div class="app-row">
+                      <div class="app-row-icon" style="background: #1f4f97;"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.3" fill="currentColor"/><circle cx="17" cy="20" r="1.3" fill="currentColor"/><path d="M3 4h2.5l2.1 10.2a1.7 1.7 0 0 0 1.7 1.3h8a1.7 1.7 0 0 0 1.65-1.3L20.8 8.5H6.5"/></svg></div>
+                      <div class="app-row-main"><b>Household essentials</b><span class="app-paid">✓ Paid up</span></div>
+                      <div class="app-row-amt"><span>In 4 days</span><b>$8.00</b></div>
+                      <i class="app-chev"></i>
+                    </div>
+                    <div class="app-row">
+                      <div class="app-row-icon" style="background: #e8772e;"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="11.5" rx="2"/><rect x="6.5" y="7.7" width="11" height="6" rx="0.9" fill="currentColor" fill-opacity="0.35" stroke="none"/><path d="M9 19.5h6"/></svg></div>
+                      <div class="app-row-main"><b>Movie club</b><span class="app-paid">✓ Paid up</span></div>
+                      <div class="app-row-amt"><span>In 8 days</span><b>$11.00</b></div>
+                      <i class="app-chev"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="app-tabs">
+                  <span class="on"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</span>
+                  <span><svg viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg>Subs</span>
+                  <span><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Activity</span>
+                  <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0z"/></svg>Profile</span>
+                </div>
+              </div>
+              </div>
+            </div>
+        </div>
+        <div class="how">
+          <h2>One bill.<br />Everyone’s share.</h2>
+          <dl class="reveal">
+            <dt>Set up your split</dt>
+            <dd>Add a subscription, choose a billing day and invite the people you share it with.</dd>
+            <dt>Choose how to pay</dt>
+            <dd>Members pay in the app or turn on autopay for future billing cycles.</dd>
+            <dt>See who’s paid</dt>
+            <dd>You pay the service as usual. Kilo tracks each share and routes member payments to you through Stripe.</dd>
+          </dl>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="questions">
+        <h2>Good questions.</h2>
+        <div class="reveal">
+          <details>
+            <summary>Is Kilo free?</summary>
+            <p>Yes. Free accounts have a split limit. Members pay a small processing fee at checkout. Kilo Plus cuts it in half.</p>
+          </details>
+          <details>
+            <summary>Is my money safe?</summary>
+            <p>All payments go through Stripe. Kilo is not a bank. We never see or store your full card number.</p>
+          </details>
+          <details>
+            <summary>What if someone doesn't pay?</summary>
+            <p>Late payers show as overdue in the split. Autopay retries failed charges, then pauses. Missed months carry forward with a $1 late fee per cycle. Owners can send reminders.</p>
+          </details>
+          <details>
+            <summary>Does Kilo actually pay the subscription for me?</summary>
+            <p>No. You still pay Netflix (or whoever) on your own card. Kilo just collects everyone's share and sends it to the owner.</p>
+          </details>
+          <details>
+            <summary>Can I split things other than streaming services?</summary>
+            <p>Any recurring bill: streaming, gym, software, and more. If it bills on a schedule, Kilo can split it.</p>
+          </details>
+          <details>
+            <summary>What's the difference between paying manually and autopay?</summary>
+            <p>Tap Pay anytime, or turn on autopay to charge your card on billing day. Autopay is optional, not required.</p>
+          </details>
+          <details>
+            <summary>How do owners get paid?</summary>
+            <p>Owners set up Stripe Connect in the app. Member payments route to your connected account.</p>
+          </details>
+          <details>
+            <summary>Does Kilo work on iPhone and Android?</summary>
+            <p>Yes. Kilo is available on iOS 15+ and Android 10+. Download on either, and your splits sync automatically.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- CLOSING CALL TO ACTION -->
+      <section id="download" class="end">
+        <h2>Split your first<br />subscription.</h2>
+        <a class="pill lav" href="https://apps.apple.com/us/app/kilo/id6761636718">
+          <svg width="20" height="24" viewBox="0 0 20 24" fill="currentColor" aria-hidden="true"><path d="M16.5 12.5c0-2.7 2.2-4 2.3-4.1-1.3-1.8-3.2-2.1-3.9-2.1-1.7-.2-3.3.9-4.1.9-.9 0-2.2-.9-3.6-.9-1.8 0-3.5 1.1-4.5 2.7C.8 12.3 2.2 17.3 4 20.1c.9 1.3 2 2.9 3.4 2.8 1.4-.1 1.9-.9 3.5-.9 1.7 0 2.1.9 3.5.9 1.5 0 2.4-1.4 3.3-2.7 1-1.5 1.5-3 1.5-3.1-.1 0-2.8-1.1-2.8-4.2m-2.8-7.7c.8-.9 1.3-2.2 1.1-3.5C13.7.4 12.3 1 11.5 2c-.7.8-1.3 2.1-1.2 3.3 1.2.1 2.5-.6 3.3-1.5"/></svg>
+          Get Kilo for iPhone
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="foot-row">
+        <a class="word" href="#top" aria-label="Kilo home">Kilo<i></i></a>
+        <div class="foot-links">
+          <a href="./help.html">Help center</a>
           <a href="./privacy.html">Privacy</a>
           <a href="./terms.html">Terms</a>
           <a href="./security.html">Security</a>
           <a href="./cookies.html">Cookies</a>
+          <a href="mailto:hello@kilo.app">Contact</a>
         </div>
       </div>
-      <div class="footer-bottom">
-        <div>© 2026 Kilo, Inc. All rights reserved.</div>
-        <div>Payments powered by Stripe</div>
+      <div class="foot-fine">
+        <span>© 2026 Kilo, Inc. All rights reserved.</span>
+        <span>Payments powered by Stripe</span>
       </div>
     </footer>
 
-    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/home.js"></script>
   </body>
 </html>
