@@ -137,15 +137,6 @@
             <li><strong>TLS 1.2+</strong> is enforced on every payment-related connection, with modern cipher suites and HSTS at the browser edge.</li>
           </ul>
 
-          <h3>Apple Pay &amp; Google Pay</h3>
-          <p>
-            Where supported, we accept <strong>Apple Pay</strong> and
-            <strong>Google Pay</strong>. These use device-bound tokens — a
-            DAN (Device Account Number) that is unique to your device, not
-            your real card number, and is authorized per-transaction with
-            Face ID, Touch ID, or your device PIN. Kilo sees only the
-            tokenized transaction.
-          </p>
 
           <h3>Strong Customer Authentication</h3>
           <p>
@@ -194,7 +185,7 @@
             <li><strong>At rest.</strong> <strong>AES-256</strong> encryption across Firebase Firestore and Firebase Storage, with keys managed by Google. [PLACEHOLDER: add CMEK note if you use Customer-Managed Encryption Keys.]</li>
             <li><strong>Passwords.</strong> Stored as salted hashes by <a href="https://firebase.google.com/docs/auth/password-hashing" rel="noopener">Firebase Authentication</a> (modified scrypt with per-user salt plus a server-side pepper). We never see, store, or transmit your password in plain text — if you forget it, we reset it, not recover it.</li>
             <li><strong>Contacts.</strong> When you grant contacts access to find friends on Kilo, phone numbers are <strong>SHA-256 hashed on your device</strong> before being sent to us. We receive and store only the hashes, not your actual contact list.</li>
-            <li><strong>Device secrets.</strong> Auth tokens, refresh tokens, and biometric-protected flags are stored in the <strong>iOS Keychain</strong> and <strong>Android Keystore</strong> via <code>expo-secure-store</code>. They never land in plain files, local storage, or app preferences.</li>
+            <li><strong>Device secrets.</strong> Auth tokens, refresh tokens, and biometric-protected flags are stored in the <strong>iOS Keychain</strong> via <code>expo-secure-store</code>. They never land in plain files, local storage, or app preferences.</li>
           </ul>
 
           <h3>Access controls</h3>
@@ -234,7 +225,7 @@
 
           <h3>Extra protection for your device</h3>
           <ul class="legal-list">
-            <li><strong>Biometric unlock.</strong> Face ID, Touch ID, or Android fingerprint, via <code>expo-local-authentication</code>. Biometric data never leaves your device — Kilo only receives a yes/no signal from your OS.</li>
+            <li><strong>Biometric unlock.</strong> Face ID or Touch ID, via <code>expo-local-authentication</code>. Biometric data never leaves your device — Kilo only receives a yes/no signal from your OS.</li>
             <li><strong>6-digit PIN</strong> as a fallback or second layer — <em>Settings → Security</em>.</li>
             <li><strong>Sign out everywhere</strong> — invalidate every other session in one tap, from <em>Settings → Security</em>.</li>
           </ul>
@@ -249,8 +240,8 @@
 
           <h3>Your data, your choice</h3>
           <ul class="legal-list">
-            <li><strong>Delete your account</strong> from <em>Settings → Account → Delete account</em>. This is self-serve, takes effect within 30 days, and removes your personal data per the <a href="./privacy.html#retention">Privacy Policy §8</a>.</li>
-            <li><strong>Export your data</strong> at any time from <em>Settings → Privacy → Download my data</em>. You'll get a JSON archive with your profile, splits, settlements, and activity history.</li>
+            <li><strong>Delete your account</strong> from <em>Profile → Delete account</em>. This is self-serve, takes effect within 30 days, and removes your personal data per the <a href="./privacy.html#retention">Privacy Policy §8</a>.</li>
+            <li><strong>Get a copy of your data</strong> by emailing <a href="mailto:privacy@getkilo.app">privacy@getkilo.app</a> from the address on your account. See the <a href="./privacy.html#rights">Privacy Policy §10</a>.</li>
           </ul>
         </section>
 
@@ -262,14 +253,12 @@
             <strong>In short:</strong> The Kilo app is hardened beyond the login screen — secure key storage, signed updates, and protections against common mobile attacks.
           </div>
           <ul class="legal-list">
-            <li><strong>Secure key storage.</strong> Every session token and biometric flag lives in the <strong>iOS Keychain</strong> or <strong>Android Keystore</strong>, hardware-backed where the device supports it.</li>
+            <li><strong>Secure key storage.</strong> Every session token and biometric flag lives in the <strong>iOS Keychain</strong>, hardware-backed where the device supports it.</li>
             <li><strong>Certificate pinning.</strong> The app refuses to connect to our API if the TLS certificate chain has been tampered with — neutralizing a whole class of man-in-the-middle attacks.</li>
-            <li><strong>App binary integrity.</strong> Kilo is distributed exclusively through the Apple App Store and Google Play. Both platforms sign and verify every release; sideloaded or modified builds will not pass signature checks.</li>
+            <li><strong>App binary integrity.</strong> Kilo is distributed exclusively through the Apple App Store, which signs and verifies every release; sideloaded or modified builds will not pass signature checks.</li>
             <li><strong>Signed over-the-air updates.</strong> Minor updates ship through <a href="https://expo.dev/eas" rel="noopener">Expo EAS Update</a>, which cryptographically signs every update bundle. The app refuses to run an unsigned payload.</li>
-            <li><strong>Deep-link validation.</strong> All <em>kilo://</em>, Universal Link (iOS), and App Link (Android) URLs are validated server-side before the app takes action — so a malicious link can't silently trigger an in-app transfer.</li>
-            <li><strong>Jailbreak / root detection.</strong> [PLACEHOLDER: "The app detects common jailbreak / root indicators and warns you when it runs on a compromised device." — keep this line only if you actually implement it.]</li>
-            <li><strong>Auto-lock.</strong> [PLACEHOLDER: "The app re-prompts for biometric / PIN after 5 minutes in the background." — keep only if implemented.]</li>
-            <li><strong>Screenshot protection.</strong> [PLACEHOLDER: "Sensitive screens (card details, settlement history) are blanked in the app-switcher preview on iOS and block screenshots on Android." — keep only if implemented.]</li>
+            <li><strong>Deep-link validation.</strong> All <em>kilo://</em> and Universal Link URLs are validated server-side before the app takes action — so a malicious link can't silently trigger an in-app transfer.</li>
+            <li><strong>Auto-lock.</strong> If you turn on biometric lock, the app asks for Face ID or Touch ID again after 5 minutes in the background.</li>
           </ul>
         </section>
 
@@ -303,7 +292,7 @@
             <li><strong>No third-party ad tracking.</strong> No Facebook Pixel, no Google Ads conversion tags, no third-party ad SDKs in the Kilo app.</li>
             <li><strong>Contacts are hashed before leaving your device</strong> (SHA-256). We never receive your actual contact list.</li>
             <li><strong>You control your notifications</strong> — push, email, and in-app preferences are separate and individually toggleable.</li>
-            <li><strong>You can export or delete everything</strong> in a single tap, as described in §3.</li>
+            <li><strong>You can delete your account yourself</strong> and request a copy of your data at any time, as described in §3.</li>
           </ul>
           <p>
             Full rights, legal bases, and data-subject request processes are
@@ -345,7 +334,7 @@
                 </tr>
                 <tr>
                   <th scope="row"><a href="https://safety.google/" rel="noopener">Google</a></th>
-                  <td>Android Keystore, Google Play distribution</td>
+                  <td>Sign in with Google</td>
                   <td>Platform security — Google-controlled</td>
                 </tr>
                 <tr>
@@ -403,9 +392,8 @@
           </div>
           <ul class="legal-list">
             <li><strong>GDPR &amp; UK GDPR.</strong> We operate in line with GDPR's principles — lawfulness, fairness, transparency, purpose limitation, data minimization, accuracy, storage limitation, integrity and confidentiality, and accountability. See the <a href="./privacy.html">Privacy Policy</a> for legal bases and your rights.</li>
-            <li><strong>CCPA / CPRA.</strong> California residents have specific rights around their personal information; we honor verifiable consumer requests through <em>Settings → Privacy</em> and at <a href="mailto:privacy@getkilo.app">privacy@getkilo.app</a>. See the <a href="./privacy.html#rights-california">Privacy Policy §10</a>.</li>
+            <li><strong>CCPA / CPRA.</strong> California residents have specific rights around their personal information; we honor verifiable consumer requests at <a href="mailto:privacy@getkilo.app">privacy@getkilo.app</a>. See the <a href="./privacy.html#rights-california">Privacy Policy §10</a>.</li>
             <li><strong>Apple App Privacy labels.</strong> Our App Store privacy labels match the data collection documented in the Privacy Policy.</li>
-            <li><strong>Google Play Data Safety.</strong> Our Play Store Data Safety disclosures match the data collection documented in the Privacy Policy.</li>
             <li><strong>PCI-DSS.</strong> Because Kilo never stores, processes, or transmits full card data, our integration follows Stripe's <strong>SAQ-A</strong> eligibility pattern — scope is limited to receiving the token. Stripe holds PCI-DSS Level 1 certification.</li>
             <li><strong>SOC 2.</strong> [PLACEHOLDER: "Not yet. We plan to complete a SOC 2 Type I audit in [YEAR] and pursue Type II after." — <em>only list SOC 2 status you actually have. Overclaiming here is a federal offense.</em>]</li>
             <li><strong>ISO 27001.</strong> Not yet. We inherit the ISO 27001, 27017, and 27018 certifications of our underlying Google Cloud infrastructure.</li>
@@ -463,7 +451,7 @@
 
           <h3>In scope</h3>
           <ul class="legal-list">
-            <li>The Kilo iOS and Android apps (latest store release)</li>
+            <li>The Kilo iOS app (latest App Store release)</li>
             <li>Our web properties on <code>*.kilo.app</code> and <code>*.getkilo.app</code></li>
             <li>Kilo Cloud Functions and Firestore security rules</li>
           </ul>
