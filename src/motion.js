@@ -150,7 +150,7 @@ function blockReveals() {
 // The savings ring on the phone's Home screen draws itself in, one colored
 // segment after another, when the app preview comes into view.
 function phoneRing() {
-  const screen = document.querySelector(".screen");
+  const screen = document.querySelector(".device-scene");
   const segs = screen?.querySelectorAll(".app-ring-seg");
   if (!segs?.length) return;
   gsap.from(segs, {

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 2048" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+<title>Kilo Activity</title><desc>Illustrative payments, split membership and bank payout notifications.</desc>
+<defs>
+<g id="headphones" stroke="white" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M-27 6v-7a27 27 0 0 1 54 0v7"/><rect x="-27" y="3" width="12" height="24" rx="6" transform="rotate(-18 -22 10)"/><rect x="15" y="3" width="12" height="24" rx="6" transform="rotate(18 21 10)"/></g>
+<path id="chevron" d="m0 -12 12 12 -12 12" fill="none" stroke="#93928e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</defs><rect width="944" height="2048" fill="white"/>
+<text x="130" y="86" font-size="40" font-weight="650" fill="#181818" text-anchor="start">9:41</text>
+<rect x="676" y="71" width="9" height="12" rx="3" fill="#171717" stroke="none" stroke-width="2"/>
+<rect x="688" y="66" width="9" height="17" rx="3" fill="#171717" stroke="none" stroke-width="2"/>
+<rect x="700" y="61" width="9" height="22" rx="3" fill="#171717" stroke="none" stroke-width="2"/>
+<rect x="712" y="55" width="9" height="28" rx="3" fill="#171717" stroke="none" stroke-width="2"/>
+<path d="M737 64q20-16 40 0m-33 8q13-11 26 0m-19 7q6-5 12 0" fill="none" stroke="#171717" stroke-width="6" stroke-linecap="round"/>
+<rect x="800" y="54" width="61" height="33" rx="10" fill="#171717" stroke="none" stroke-width="2"/>
+<rect x="863" y="64" width="4" height="13" rx="2" fill="#888783" stroke="none" stroke-width="2"/>
+<text x="831" y="80" font-size="24" font-weight="700" fill="white" text-anchor="middle">100</text>
+<text x="48" y="226" font-size="66" font-weight="700" fill="#181818" text-anchor="start">Activity</text>
+<text x="48" y="281" font-size="35" font-weight="400" fill="#888783" text-anchor="start">Payments, splits, invites, and reminders</text>
+<rect x="782" y="162" width="114" height="114" rx="57" fill="white" stroke="#ecebea" stroke-width="2"/>
+<g fill="none" stroke="#171717" stroke-width="6"><circle cx="836" cy="214" r="15"/><path d="m847 226 15 15"/></g>
+<rect x="48" y="339" width="104" height="76" rx="38" fill="#574bad" stroke="#574bad" stroke-width="2"/>
+<text x="100" y="389" font-size="33" font-weight="550" fill="white" text-anchor="middle">All</text>
+<rect x="172" y="339" width="235" height="76" rx="38" fill="white" stroke="#e7e6e4" stroke-width="2"/>
+<rect x="203" y="368" width="18" height="18" rx="9" fill="#62bc72" stroke="none" stroke-width="2"/>
+<text x="236" y="389" font-size="33" font-weight="550" fill="#171717" text-anchor="start">Payments</text>
+<rect x="429" y="339" width="198" height="76" rx="38" fill="white" stroke="#e7e6e4" stroke-width="2"/>
+<rect x="460" y="368" width="18" height="18" rx="9" fill="#8260db" stroke="none" stroke-width="2"/>
+<text x="493" y="389" font-size="33" font-weight="550" fill="#171717" text-anchor="start">Splits</text>
+<rect x="649" y="339" width="211" height="76" rx="38" fill="white" stroke="#e7e6e4" stroke-width="2"/>
+<rect x="680" y="368" width="18" height="18" rx="9" fill="#537fd9" stroke="none" stroke-width="2"/>
+<text x="713" y="389" font-size="33" font-weight="550" fill="#171717" text-anchor="start">Friends</text>
+<text x="35" y="526" font-size="35" font-weight="600" fill="#888783" text-anchor="start">Today</text>
+<rect x="34" y="558" width="876" height="334" rx="43" fill="white" stroke="#eae9e7" stroke-width="2"/>
+<rect x="69" y="667.0" width="116" height="116" rx="29" fill="#e75052" stroke="none" stroke-width="2"/>
+<use href="#headphones" transform="translate(127 725.0)"/>
+<text x="214" y="632" font-size="38" font-weight="700" fill="#181818" text-anchor="start">Avery paid</text>
+<text x="214" y="681" font-size="38" font-weight="700" fill="#181818" text-anchor="start">Mixlane</text>
+<text x="214" y="733" font-size="30" font-weight="400" fill="#888783" text-anchor="start">$8.00 · December</text>
+<text x="214" y="774" font-size="30" font-weight="400" fill="#888783" text-anchor="start">cycle</text>
+<text x="214" y="832" font-size="29" font-weight="400" fill="#888783" text-anchor="start">9:41 AM</text>
+<text x="784" y="717.0" font-size="38" font-weight="600" fill="#438e77" text-anchor="end">$8.00</text>
+<rect x="638" y="737.0" width="147" height="38" rx="18" fill="#e9f5ee" stroke="none" stroke-width="2"/>
+<text x="711.5" y="765.0" font-size="25" font-weight="550" fill="#346f59" text-anchor="middle">Received</text>
+<use href="#chevron" transform="translate(849 725.0)"/>
+<text x="35" y="990" font-size="35" font-weight="600" fill="#888783" text-anchor="start">Yesterday</text>
+<rect x="34" y="1024" width="876" height="267" rx="43" fill="white" stroke="#eae9e7" stroke-width="2"/>
+<rect x="69" y="1099.5" width="116" height="116" rx="29" fill="#e75052" stroke="none" stroke-width="2"/>
+<use href="#headphones" transform="translate(127 1157.5)"/>
+<text x="214" y="1098" font-size="38" font-weight="700" fill="#181818" text-anchor="start">Payout arrived</text>
+<text x="214" y="1150" font-size="30" font-weight="400" fill="#888783" text-anchor="start">$8.00 from Mixlane</text>
+<text x="214" y="1191" font-size="30" font-weight="400" fill="#888783" text-anchor="start">landed in your bank.</text>
+<text x="214" y="1249" font-size="29" font-weight="400" fill="#888783" text-anchor="start">Yesterday</text>
+<text x="784" y="1149.5" font-size="38" font-weight="600" fill="#438e77" text-anchor="end">$8.00</text>
+<rect x="700" y="1169.5" width="85" height="38" rx="18" fill="#e9f5ee" stroke="none" stroke-width="2"/>
+<text x="742.5" y="1197.5" font-size="25" font-weight="550" fill="#346f59" text-anchor="middle">Paid</text>
+<use href="#chevron" transform="translate(849 1157.5)"/>
+<rect x="34" y="1316" width="876" height="270" rx="43" fill="white" stroke="#eae9e7" stroke-width="2"/>
+<rect x="69" y="1393.0" width="116" height="116" rx="29" fill="#e75052" stroke="none" stroke-width="2"/>
+<use href="#headphones" transform="translate(127 1451.0)"/>
+<text x="214" y="1390" font-size="38" font-weight="700" fill="#181818" text-anchor="start">Payout on the way</text>
+<text x="214" y="1442" font-size="30" font-weight="400" fill="#888783" text-anchor="start">Your $8.00 payout</text>
+<text x="214" y="1483" font-size="30" font-weight="400" fill="#888783" text-anchor="start">was sent to your bank.</text>
+<text x="214" y="1541" font-size="29" font-weight="400" fill="#888783" text-anchor="start">Yesterday</text>
+<text x="784" y="1443.0" font-size="38" font-weight="600" fill="#171717" text-anchor="end">$8.00</text>
+<rect x="616" y="1463.0" width="169" height="38" rx="18" fill="#efedfa" stroke="none" stroke-width="2"/>
+<text x="700.5" y="1491.0" font-size="25" font-weight="550" fill="#574bad" text-anchor="middle">Processing</text>
+<use href="#chevron" transform="translate(849 1451.0)"/>
+<rect x="34" y="1610" width="876" height="273" rx="43" fill="white" stroke="#eae9e7" stroke-width="2"/>
+<rect x="69" y="1688.5" width="116" height="116" rx="58" fill="#574bad" stroke="none" stroke-width="2"/>
+<text x="127" y="1762.5" font-size="44" font-weight="600" fill="white" text-anchor="middle">JL</text>
+<text x="214" y="1684" font-size="38" font-weight="700" fill="#181818" text-anchor="start">Jules joined</text>
+<text x="214" y="1733" font-size="38" font-weight="700" fill="#181818" text-anchor="start">CineNest</text>
+<text x="214" y="1785" font-size="30" font-weight="400" fill="#888783" text-anchor="start">Their share · $6.00/month</text>
+<text x="214" y="1843" font-size="29" font-weight="400" fill="#888783" text-anchor="start">Yesterday</text>
+<rect x="674" y="1728.5" width="111" height="38" rx="18" fill="#e9f5ee" stroke="none" stroke-width="2"/>
+<text x="729.5" y="1756.5" font-size="25" font-weight="550" fill="#346f59" text-anchor="middle">Joined</text>
+<use href="#chevron" transform="translate(849 1746.5)"/>
+<rect x="0" y="1849" width="944" height="199" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<path d="M0 1849h944" stroke="#e7e6e4" stroke-width="2"/>
+<path transform="translate(92 1876) scale(2.15)" d="M2 12 12 3l10 9m-17-2v12h5v-7h5v7h5V10" fill="none" stroke="#888783" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="118" y="1966" font-size="28" font-weight="600" fill="#888783" text-anchor="middle">Home</text>
+<path transform="translate(328 1876) scale(2.15)" d="m2 8 10-5 10 5-10 5z M2 13l10 5 10-5 M2 18l10 5 10-5" fill="none" stroke="#888783" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="354" y="1966" font-size="28" font-weight="600" fill="#888783" text-anchor="middle">Subs</text>
+<path transform="translate(564 1876) scale(2.15)" d="M4 3h16v19H4z M7 7h3v3H7z M13 7h4 M13 10h4 M7 14h10 M7 18h10" fill="none" stroke="#574bad" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="590" y="1966" font-size="28" font-weight="600" fill="#574bad" text-anchor="middle">Activity</text>
+<path transform="translate(800 1876) scale(2.15)" d="M16.5 8a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0z M4 22v-2a8 8 0 0 1 16 0v2" fill="none" stroke="#888783" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="826" y="1966" font-size="28" font-weight="600" fill="#888783" text-anchor="middle">Profile</text>
+
+</svg>

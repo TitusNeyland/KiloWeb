@@ -19,6 +19,8 @@ h1, h2 { letter-spacing: -0.074em; line-height: 0.94; font-weight: 550; }
 .intro { padding: clamp(38px, 5.4vw, 92px); align-self: center; }
 h1 { font-size: clamp(5.3rem, 8.8vw, 9.6rem); }
 h1 span { color: var(--violet); }
+/* Open the r-i pair in "Sharing": at this tracking the r's arm touches the i. */
+h1 .kern { color: inherit; letter-spacing: -0.02em; }
 .intro p, .calc p, .how dd { line-height: 1.5; font-size: clamp(1.05rem, 1.35vw, 1.32rem); }
 .intro p { max-width: 370px; margin: 28px 0; }
 
@@ -77,14 +79,56 @@ h1 span { color: var(--violet); }
 
 /* How it works, with the app preview */
 .product { grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
-.screen {
-  display: flex; justify-content: center;
-  max-height: 560px; overflow: hidden;
-  padding: 40px 0 0;
-  border-radius: 20px;
-  background: var(--lavender-soft);
+
+/* Two upright phones sitting straight on the page: Activity behind, higher
+   and to the left; Home in front, lower and to the right. Sizes are in cqw
+   of the scene so the pair scales as one, and each screen keeps the app's
+   own proportions (the Activity SVG is 944 x 2048). */
+.device-scene {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 0.99;
 }
-.screen .phone { flex: none; box-shadow: 0 12px 36px #28153826; animation: none; }
+.device-scene .phone {
+  position: absolute;
+  width: 39%; height: auto;
+  aspect-ratio: 0.477;
+  border-radius: 6cqw;
+  padding: 0.72cqw;
+  background: linear-gradient(128deg, #b3b3bb 0%, #44444c 12%, #17171b 29%, #595963 55%, #25252a 79%, #9c9ca4);
+  box-shadow:
+    inset 0 0 0 1px #76767d,
+    inset 0 0 0 2px #38383e,
+    0 2px 4px #18171c1c,
+    0 15px 24px -8px #18171c33;
+  animation: none;
+}
+.device-scene .phone-screen { border-radius: 5.3cqw; border: 0.55cqw solid #0a090c; }
+/* Side buttons */
+.device-scene .phone::before,
+.device-scene .phone::after {
+  content: "";
+  position: absolute; left: -0.36cqw;
+  width: 0.42cqw;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #696970, #121217);
+  box-shadow: 1px 0 1px #94949a55;
+}
+.device-scene .phone::before { top: 22%; height: 5%; }
+.device-scene .phone::after { top: 30%; height: 8%; }
+.device-scene .notch {
+  top: 2.25cqw;
+  width: 10.6cqw; height: 2.8cqw;
+  background: #0b0a0e;
+  box-shadow: inset -1px 0 1px #56565f;
+}
+.device-scene .rear { left: 10%; top: 6%; }
+.device-scene .front { left: 44%; top: 14%; z-index: 1; }
+.activity-screenshot { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+/* Four equal tab slots, matching the Activity screen's bar. */
+.device-scene .app-tabs { display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center; }
 .how h2, .end h2 { font-size: clamp(3.3rem, 6.4vw, 7rem); }
 .how dl { margin: 32px 0 0; }
 .how dt { font-weight: 650; font-size: 1.16rem; margin-top: 20px; }
@@ -129,7 +173,6 @@ h1 span { color: var(--violet); }
   .calc, .product, .questions { padding: 48px 1vw; }
   .product { grid-template-columns: 1fr; }
   .how { grid-row: 1; }
-  .screen { max-height: 440px; }
   .calc form { grid-template-columns: 1fr 1fr; }
   .total { grid-column: 1 / -1; padding: 4px 0; }
   .total output { font-size: 2.8rem; }
