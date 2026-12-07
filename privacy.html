@@ -51,7 +51,7 @@
         <p class="legal-meta">
           <span><strong>Effective:</strong> April 22, 2026</span>
           <span aria-hidden="true">·</span>
-          <span><strong>Last updated:</strong> April 22, 2026</span>
+          <span><strong>Last updated:</strong> December 7, 2026</span>
           <span aria-hidden="true">·</span>
           <span><strong>Version:</strong> 1.0</span>
         </p>
@@ -119,8 +119,7 @@
           <div class="section-label">Section 1</div>
           <h2>Scope &amp; who we are.</h2>
           <div class="legal-short">
-            <strong>In short:</strong> This policy covers the Kilo app, our website, and related services. The company behind Kilo is
-            [LEGAL ENTITY NAME WILL GO HERE EVENTUALLY I AIN GOT ONE YET], based in [JURISDICTION].
+            <strong>In short:</strong> This policy covers the Kilo app, our website, and related services. Kilo is operated by Titus Neyland, an individual doing business as Kilo, based in Mississippi, United States.
           </div>
           <p>
             This Privacy Policy applies to the Kilo mobile applications (iOS and Android),
@@ -131,9 +130,9 @@
             The <strong>data controller</strong> responsible for your personal data is:
           </p>
           <div class="legal-callout">
-            <strong>[LEGAL ENTITY NAME WILL GO HERE EVENTUALLY I AIN GOT ONE YET]</strong><br />
-            [REGISTERED BUSINESS ADDRESS, LINE 1]<br />
-            [CITY, STATE/PROVINCE, POSTAL CODE, COUNTRY]<br />
+            <strong>Titus Neyland, an individual doing business as Kilo</strong><br />
+            505 Chevon Cove<br />
+            Jackson, MS 39212, United States<br />
             Email: <a href="mailto:privacy@getkilo.app">privacy@getkilo.app</a>
           </div>
           <p>
@@ -210,14 +209,16 @@
           <h3 id="collect-content">3.4 Content you create in Kilo</h3>
           <ul class="legal-list">
             <li>Splits and subscriptions you add (service name, cost, billing cycle, custom labels, notes)</li>
+            <!-- Receipt scanning is switched off in the app. Restore this when it launches, and add OpenAI (OCR) and Neon (receipt database) to the vendor table.
             <li>
               <strong>Receipt images</strong> you scan — stored encrypted in
               Firebase Storage. We run optical character recognition (OCR) on
               them to pre-fill line items. Images are retained for
-              [RETENTION DAYS, e.g. 90 days] after the associated split is closed,
+              90 days after the associated split is closed,
               then deleted.
             </li>
             <li>OCR output (extracted text from your receipts)</li>
+            -->
             <li>Messages or notes you attach to a split (if applicable)</li>
           </ul>
 
@@ -241,8 +242,12 @@
 
           <h3 id="collect-camera">3.6 Camera &amp; photo library</h3>
           <ul class="legal-list">
+            <li><strong>Camera:</strong> used only when you take a profile photo.</li>
+            <li><strong>Photo library:</strong> used only when you choose a profile photo.</li>
+            <!-- Receipt scanning is switched off in the app. Restore this when it launches, and add OpenAI (OCR) and Neon (receipt database) to the vendor table. Original wording:
             <li><strong>Camera:</strong> used only when you tap "Scan receipt." Captured images are processed as described in §3.4.</li>
             <li><strong>Photo library:</strong> used only when you choose a profile photo, or select a receipt from your library instead of scanning one.</li>
+            -->
             <li><strong>Microphone:</strong> Kilo does not use the microphone.</li>
           </ul>
 
@@ -350,8 +355,8 @@
               <tbody>
                 <tr>
                   <td>Google (Firebase Authentication, Firestore, Cloud Functions, Cloud Storage, Cloud Messaging)</td>
-                  <td>Back-end infrastructure, database, file storage, push notifications</td>
-                  <td>United States ([REGION])</td>
+                  <td>Back-end infrastructure, database, file storage, push notifications, SMS verification codes</td>
+                  <td>United States (us-central1)</td>
                   <td><a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase Privacy</a></td>
                 </tr>
                 <tr>
@@ -379,34 +384,16 @@
                   <td><a href="https://expo.dev/privacy" rel="noopener">Expo Privacy</a></td>
                 </tr>
                 <tr>
-                  <td>[CRASH/ERROR REPORTING — e.g. Sentry]</td>
-                  <td>Crash reports, error monitoring</td>
-                  <td>[REGION]</td>
-                  <td>[LINK]</td>
-                </tr>
-                <tr>
-                  <td>[PRODUCT ANALYTICS — e.g. PostHog / Amplitude / Mixpanel / GA4]</td>
+                  <td>PostHog, Inc.</td>
                   <td>Aggregated product usage analytics</td>
-                  <td>[REGION]</td>
-                  <td>[LINK]</td>
+                  <td>United States</td>
+                  <td><a href="https://posthog.com/privacy" rel="noopener">PostHog Privacy</a></td>
                 </tr>
                 <tr>
-                  <td>[TRANSACTIONAL EMAIL — e.g. Resend / SendGrid / Postmark]</td>
-                  <td>Send transactional emails (receipts, password resets)</td>
-                  <td>[REGION]</td>
-                  <td>[LINK]</td>
-                </tr>
-                <tr>
-                  <td>[SMS PROVIDER — e.g. Twilio]</td>
-                  <td>Send SMS invites and security codes</td>
-                  <td>[REGION]</td>
-                  <td>[LINK]</td>
-                </tr>
-                <tr>
-                  <td>[CUSTOMER SUPPORT — e.g. Intercom / Zendesk / Help Scout]</td>
-                  <td>Answer support requests</td>
-                  <td>[REGION]</td>
-                  <td>[LINK]</td>
+                  <td>Resend</td>
+                  <td>Send transactional and product emails (receipts, support, welcome tips, feature updates)</td>
+                  <td>United States</td>
+                  <td><a href="https://resend.com/legal/privacy-policy" rel="noopener">Resend Privacy</a></td>
                 </tr>
               </tbody>
             </table>
@@ -454,8 +441,7 @@
             <strong>In short:</strong> Our servers are in the United States. If you're in the EU, UK, or Switzerland, we rely on approved safeguards when your data is transferred.
           </div>
           <p>
-            Our primary infrastructure runs on Google Cloud's [REGION, e.g.
-            <code>us-central1</code>] region in the United States. If you
+            Our primary infrastructure runs on Google Cloud's <code>us-central1</code> region in the United States. If you
             access Kilo from outside the United States, your Personal Data may
             be transferred to, stored, and processed in the U.S. or other
             countries where our service providers operate.
@@ -471,11 +457,6 @@
           <p>
             You can request a copy of the safeguards we have in place by emailing
             <a href="mailto:privacy@getkilo.app">privacy@getkilo.app</a>.
-          </p>
-          <p>
-            Our EU representative (under GDPR Art. 27) is [EU REPRESENTATIVE
-            NAME &amp; ADDRESS, if you market to the EU]. Our UK representative is
-            [UK REPRESENTATIVE NAME &amp; ADDRESS, if you market to the UK].
           </p>
         </section>
 
@@ -494,7 +475,9 @@
               <tbody>
                 <tr><td>Account &amp; profile data</td><td>Until you delete your account, plus up to 30 days in backups</td></tr>
                 <tr><td>Transaction &amp; payment records</td><td>7 years, to comply with U.S. tax and accounting obligations</td></tr>
-                <tr><td>Receipt images</td><td>[90] days after the associated split is closed</td></tr>
+                <!-- Receipt scanning is switched off in the app. Restore this when it launches, and add OpenAI (OCR) and Neon (receipt database) to the vendor table.
+                <tr><td>Receipt images</td><td>90 days after the associated split is closed</td></tr>
+                -->
                 <tr><td>Crash logs &amp; performance data</td><td>[90] days</td></tr>
                 <tr><td>Product analytics events</td><td>[13] months, then aggregated or deleted</td></tr>
                 <tr><td>Marketing consent records</td><td>Until withdrawn, plus 2 years for evidence of consent</td></tr>
@@ -656,11 +639,13 @@
           <div class="section-label">Section 13</div>
           <h2>Automated decisions &amp; AI.</h2>
           <div class="legal-short">
-            <strong>In short:</strong> We use ML for receipt OCR and fraud scoring, but a real person reviews any consequential decision.
+            <strong>In short:</strong> We use ML for fraud scoring, but a real person reviews any consequential decision.
           </div>
-          <p>We use machine learning in two places:</p>
+          <p>We use machine learning in one place:</p>
           <ul class="legal-list">
+            <!-- Receipt scanning is switched off in the app. Restore this when it launches, and add OpenAI (OCR) and Neon (receipt database) to the vendor table.
             <li><strong>Receipt OCR</strong> — to turn a photo of a receipt into editable line items. You can always edit the results.</li>
+            -->
             <li><strong>Fraud &amp; risk scoring</strong> — Stripe Radar evaluates payment attempts to detect fraud. A high-risk score may result in a payment being declined.</li>
           </ul>
           <p>
@@ -743,8 +728,8 @@
           </div>
           <div class="legal-callout">
             <strong>Kilo Privacy Team</strong><br />
-            [LEGAL ENTITY NAME WILL GO HERE EVENTUALLY I AIN GOT ONE YET]<br />
-            [REGISTERED BUSINESS ADDRESS]<br />
+            Titus Neyland, an individual doing business as Kilo<br />
+            505 Chevon Cove, Jackson, MS 39212<br />
             Email: <a href="mailto:privacy@getkilo.app">privacy@getkilo.app</a>
           </div>
           <p class="legal-muted">
@@ -774,7 +759,7 @@
         </div>
       </div>
       <div class="foot-fine">
-        <span>© 2026 Kilo, Inc. All rights reserved.</span>
+        <span>© 2026 Kilo. All rights reserved.</span>
         <span>Payments powered by Stripe</span>
       </div>
     </footer>
