@@ -1,21 +1,19 @@
 # Kilo security contact — RFC 9116
-# https://kilo.app/security
+# https://kilosplit.com/security.html
 
-Contact: mailto:security@getkilo.app
-Contact: https://kilo.app/security
+Contact: mailto:security@kilosplit.com
+Contact: https://kilosplit.com/security.html
 
 Expires: 2027-04-22T00:00:00.000Z
 
 Preferred-Languages: en
 
-Canonical: https://kilo.app/.well-known/security.txt
+Canonical: https://kilosplit.com/.well-known/security.txt
 
-Policy: https://kilo.app/security#disclosure
-Acknowledgments: https://kilo.app/security#disclosure
-
-Encryption: https://kilo.app/.well-known/kilo-security.asc
+Policy: https://kilosplit.com/security.html#disclosure
+Acknowledgments: https://kilosplit.com/security.html#disclosure
 
 # If you believe you have found a security vulnerability in a Kilo
-# product or service, please report it to security@getkilo.app. See
-# https://kilo.app/security for scope, rules of engagement, and our
+# product or service, please report it to security@kilosplit.com. See
+# https://kilosplit.com/security.html for scope, rules of engagement, and our
 # safe-harbor commitment to good-faith security researchers.
